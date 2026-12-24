@@ -13,7 +13,7 @@ const departments=[
     {name:'Vikram',role:'Placement officer',actor:4,portrait:2},
     {name:'Neha',role:'Product specialist',actor:3,portrait:3}
   ],
-  notes:['How do we know who needs more practice?', 'Campus OS shows interview and résumé progress.',
+  notes:['How do we know who needs more practice?', 'Campus OS shows interview and resume progress.',
          'Can students practise in Hindi?', 'Yes. They can choose Hindi or English.']},
  {slug:'sales',name:'Sales',icon:'users',title:'Planning a client demo',focus:734,
   speakers:[

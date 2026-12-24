@@ -84,12 +84,12 @@ function answer(raw){
    return ['Tell our team which product you’d like to see and what you want to achieve. They can arrange a walkthrough.','Request a demo',contact]
  }
  if(has(/naac|nirf|accredit/))return ['Campus OS helps placement teams organise placement records and export evidence for NAAC and NIRF reporting.','Campus OS',college]
- if(has(/resume|\bcv\b/))return ['Campus OS compares a résumé with a role and gives students feedback on areas to improve before applying.','See Campus OS',college]
+ if(has(/resume|\bcv\b/))return ['Campus OS compares a resume with a role and gives students feedback on areas to improve before applying.','See Campus OS',college]
  if(has(/mock|interview|practi[cs]/))return ['Students can practise interview answers in Hindi or English and use feedback to improve their next attempt.','See Campus OS',college]
  if(has(/score|report|pdf/)&&topic!=='campus')return ['Hack My Website gives teams a Launch Trust Score from 0 to 100. A PDF report shows what changed and what still needs attention.','Explore reports',web]
- if((security&&campus)||has(/both products|what.*(offer|build|make|products)|which products|what (is|does) aivi( intelligence)?( do)?$|about aivi|your products|who are you/)){topic='';return ['AIVI builds Hack My Website for website security reviews and Campus OS for mock interviews, résumé feedback and college placements.','Explore our products',web]}
+ if((security&&campus)||has(/both products|what.*(offer|build|make|products)|which products|what (is|does) aivi( intelligence)?( do)?$|about aivi|your products|who are you/)){topic='';return ['AIVI builds Hack My Website for website security reviews and Campus OS for mock interviews, resume feedback and college placements.','Explore our products',web]}
  if(security||topic==='web'&&has(/who|how does it|what is it|features/))return ['Agencies and software teams use Hack My Website to review their own or authorised client projects before launch and during maintenance. They can share a report with clients.','Explore Hack My Website',web]
- if(campus||topic==='campus'&&has(/who|how does it|what is it|features/))return ['Campus OS helps students practise interviews and improve their résumés. Placement teams can plan drives and compare readiness across departments.','Explore Campus OS',college]
+ if(campus||topic==='campus'&&has(/who|how does it|what is it|features/))return ['Campus OS helps students practise interviews and improve their resumes. Placement teams can plan drives and compare readiness across departments.','Explore Campus OS',college]
  if(has(/^(hey|hello|hi|namaste|hii+|नमस्ते)\b/))return ['Hello! I can answer questions about our products, pricing, college pilots and support.']
  if(has(/^thank|^thanks|^ok\b/))return ['You’re welcome. I’m here if you have another question.']
  return ['I don’t have a saved answer for that yet. Try one of the suggested questions, or contact our team for a specific answer.','Contact the team',contact]
@@ -114,7 +114,7 @@ const profiles=[
     'Who is it for?', 'What is a Launch Trust Score?', 'How much does it cost?', 'Can I share a PDF report?', 'How do I get started?'
   ]],
   ['AIVI Campus OS','Interviews and placements','campus',2,[
-    'How do mock interviews work?', 'Can I practise in Hindi?', 'Request a pilot', 'What about résumé feedback?', 'How does it help with NAAC?'
+    'How do mock interviews work?', 'Can I practise in Hindi?', 'Request a pilot', 'What about resume feedback?', 'How does it help with NAAC?'
   ]],
   ['Pricing & plans','Plans, pricing and demos','',3,[
     'Hack My Website pricing', 'Campus OS pricing', 'Book a demo', 'Talk to a person'
@@ -143,7 +143,7 @@ const seed=(text,user=false)=>({text,user})
 threads[0].data=[seed('Hi! I’m the AIVI assistant. How can I help?'),seed('What does AIVI build?',true),seed('We build two AI products. Hack My Website helps teams review website security, and Campus OS helps students prepare for placements.')]
 for(const [i,greeting] of [
  [1,'Ask me about website reviews, client reports or pricing.'],
- [2,'I can help with interview practice, résumé feedback and campus placements.'],
+ [2,'I can help with interview practice, resume feedback and campus placements.'],
  [3,'Which product would you like pricing for?'],
  [4,'Looking for a role at AIVI? Ask me about careers or internships.'],
  [5,'Want to work with AIVI? I can help you reach the right team.'],
