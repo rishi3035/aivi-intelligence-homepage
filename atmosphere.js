@@ -16,6 +16,13 @@ function architecture(image) {
     const c=surface.getContext('2d');
     c.drawImage(image,0,0,W,H);
     c.clearRect(1255,37,76,81);
+    // Match the daylight wordmark on both office facades.
+    const logo=document.querySelector(".brand img");
+    const stone=c.createLinearGradient(0,152,0,222);
+    stone.addColorStop(0,"#d5c4b6");stone.addColorStop(.55,"#e8d8cb");stone.addColorStop(1,"#dac8b8");
+    c.fillStyle=stone;c.fillRect(930,153,306,69);
+    c.save();c.shadowColor="#52331888";c.shadowBlur=6;c.shadowOffsetY=4;
+    c.filter="url(#day-logo)";c.drawImage(logo,0,0,1313,444,1004,159,158,54);c.restore();
     if(!night) return surface;
     const pixels=c.getImageData(0,0,W,H), data=pixels.data;
     // Outside the masonry, expose the page's night sky between the railings and leaves.

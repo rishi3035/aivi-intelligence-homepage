@@ -10,19 +10,18 @@
   <link rel="preload" href="assets/inter-400.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="assets/aivi-house.webp" as="image">
   <link rel="preload" href="assets/portraits.webp" as="image">
-  <script>try{if(localStorage.getItem('aivi-theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
   <link rel="stylesheet" href="site.css">
   <link rel="stylesheet" href="brand.css">
-  <script src="theme.js" defer></script>
   <script src="atmosphere.js" defer></script>
-  <script src="film.js" defer></script>
-  <script src="examples.js" defer></script>
   <script src="cast.js" defer></script>
   <script src="rooms.js" defer></script>
   <script src="scene.js" defer></script>
+  <link rel="stylesheet" href="journey-chat.css">
+  <script defer src="journey-chat.js"></script>
 </head>
 <body id="top">
   <svg aria-hidden="true" class="symbols" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+    <filter id="day-logo" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1.7 -1.7 0 0 .07  .68 -.68 0 0 .07  0 0 0 0 .08  0 0 0 1 0"/></filter>
     <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2.2c2.7 1.9 5.5 3.1 8.3 3.5v6c0 5-3.9 8.1-8.3 10.2-4.4-2.1-8.3-5.2-8.3-10.2v-6C6.5 5.3 9.3 4.1 12 2.2Z"/><path d="m8.8 11.8 2.2 2.1 4.5-4.6"/></symbol>
     <symbol id="cap" viewBox="0 0 24 24"><path d="M1 8.8 12 3.5l11 5.3-11 5.3zM5.4 11.2v5.5q6.5 6.2 13.2 0v-5.5M22.7 9v6"/></symbol>
     <symbol id="chev" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
@@ -41,29 +40,20 @@
   </svg>
   <header class="mast">
     <div class="nav-bar">
-      <a class="brand" href="#top" aria-label="AIVI Intelligence home"><img src="assets/aivi.svg" alt="AIVI Intelligence"></a>
+      <a class="brand" href="#top" aria-label="AIVI Intelligence home"><img src="assets/identity.webp" alt="AIVI Intelligence"></a>
       <nav aria-label="Main" id="nav">
-        <div class="dropdown"><button id="product" aria-controls="links" aria-expanded="false">Products <svg class="icon"><use href="#chev"/></svg></button>
+        <a href="#top">Home</a>
+        <div class="dropdown"><button id="product" aria-controls="links" aria-expanded="false">Product <svg class="icon"><use href="#chev"/></svg></button>
         <div id="links" hidden><a href="#hack-my-website"><i class="mark blue"></i>Hack My Website</a><a href="#campus"><i class="mark orange"></i>AIVI Campus OS</a></div></div>
-        <a href="#demos">Demos</a>
-        <a href="#stories">Customers</a>
-        <a href="#about">About us</a>
-        <a href="#faqs">FAQs</a>
-        <a class="mobile-only" href="https://aiviintelligence.com/careers/">Careers</a>
+        <a href="https://aiviintelligence.com/careers/">Career</a>
+        <a href="#india">About Us</a>
       </nav>
       <div class="right">
-        <a class="support" href="mailto:support@aiviintelligence.com">Support</a>
-        <a class="button contact" href="https://aiviintelligence.com/contact/">Contact sales</a>
-        <a class="button start" href="#hack-my-website">Explore products</a>
+        <a class="button contact" href="https://aiviintelligence.com/contact/">Contact Us</a>
         <button aria-label="Open navigation" aria-controls="nav" aria-expanded="false" class="toggle" type="button"><span></span><span></span></button>
       </div>
     </div>
   </header>
-  <button type="button" role="switch" aria-checked="false" aria-label="Dark mode" id="theme">
-    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
-    <span class="rail"></span>
-    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14A9.1 9.1 0 0 1 10 3.2 9.1 9.1 0 1 0 20.8 14Z"/></svg>
-  </button>
   <main>
   <section id="tour" aria-label="AIVI office tour">
     <div id="copy">
@@ -100,22 +90,10 @@
   <section class="wrap partners" id="recognition" aria-labelledby="partners-title">
     <h2 id="partners-title">Recognition, programmes and technology</h2>
     <div>
-      <p><b>DPIIT</b><span>Recognised startup</span></p>
-      <p><b>NVIDIA Inception</b><span>Programme member</span></p>
-      <p><b>Zoho for Startups</b><span>Startup programme</span></p>
-      <p><b>Sarvam AI</b><span>Indian language models</span></p>
-    </div>
-  </section>
-  <section id="about" class="wrap split" aria-labelledby="company-title">
-    <div>
-      <div class="kicker">About AIVI Intelligence</div>
-      <h2 id="company-title">AI products for agencies and colleges.</h2>
-      <p>Before an agency hands over a website, its client wants to know what changed. Before recruiters arrive on campus, a college needs to know who could use more practice.</p>
-      <p>At AIVI Intelligence, we build tools that help both teams answer those questions.</p>
-      <a class="inline" href="#india">Our story <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
-    </div>
-    <div class="lab-frame">
-      <canvas width="910" height="525" id="lab" aria-label="AIVI designers and engineers reviewing a mobile interview summary"></canvas><button type="button" class="extra-pause" aria-label="Pause animation"><svg class="icon" aria-hidden="true"><use href="#pause"/></svg></button>
+      <p><b><img src="assets/dpiit.png" alt="DPIIT Startup India"></b><span>Recognised startup</span></p>
+      <p><b><img src="assets/inception.png" alt="NVIDIA Inception"></b><span>Programme member</span></p>
+      <p><b><img src="assets/zoho.png" alt="Zoho for Startups"></b><span>Startup programme</span></p>
+      <p><b><img class="sarvam-icon" src="assets/sarvam-icon.png" alt=""><img class="sarvam" src="assets/sarvam.png" alt="Sarvam AI"></b><span>Indian language models</span></p>
     </div>
   </section>
   <section class="product" id="hack-my-website" aria-labelledby="security-title">
@@ -160,45 +138,8 @@
       <div><h3>Impact</h3><p>AIVI reports a 5× increase in placement readiness. Teams can share verified résumés with recruiters and export evidence for NAAC 5.2.1 and NIRF in one click.</p></div>
     </div>
   </section>
-  <section id="demos" class="wrap" aria-labelledby="demos-title">
-    <div class="centered">
-      <div class="kicker">Interactive demos</div>
-      <h2 id="demos-title">See both products in action.</h2>
-      <div class="choice" role="group" aria-label="Select a product demo">
-        <button type="button" data-demo="0" aria-pressed="true">Hack My Website</button>
-        <button type="button" data-demo="1" aria-pressed="false">Campus OS</button>
-      </div>
-    </div>
-    <div class="demo-split" id="sample">
-      <div class="sequence">
-        <h3 id="scenario"></h3>
-        <div id="sequence" role="group" aria-label="Example steps"></div>
-      </div>
-      <div class="player" role="group" aria-label="Product walkthrough">
-        <div class="film-head">
-          <span class="mini blue" aria-hidden="true"></span><strong>Hack My Website</strong>
-          <span class="sample-label">Sample data</span>
-          <div class="languages" role="group" aria-label="Interview language" hidden>
-            <button type="button" aria-pressed="true" data-lang="en">English</button>
-            <button type="button" aria-pressed="false" data-lang="hi" lang="hi">हिन्दी</button>
-          </div>
-        </div>
-        <button class="screen" type="button" aria-label="Play demo" aria-describedby="frame-description">
-          <video id="demo-film" width="960" height="660" muted playsinline preload="none" poster="assets/handover.webp" aria-hidden="true"></video>
-          <canvas id="demo-drawing" width="960" height="660" aria-hidden="true" hidden></canvas>
-        </button>
-        <span id="frame-description" class="sr"></span>
-        <div class="playback">
-          <button type="button" id="play-demo" aria-label="Play demo"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></button>
-          <input id="timeline" type="range" min="0" max="18" step="0.1" value="0" aria-label="Demo playback position">
-          <span id="elapsed">0:00 / 0:18</span>
-          <button type="button" id="advance">Next step</button>
-        </div>
-      </div>
-    </div>
-  </section>
   <section class="wrap" id="why" aria-labelledby="why-title">
-    <div class="kicker">Why AIVI</div>
+
     <h2 id="why-title">How we design our products.</h2>
     <div class="principles">
       <article>
@@ -220,7 +161,7 @@
     </div>
   </section>
   <section class="wrap" id="stories" aria-labelledby="stories-title">
-    <div class="kicker">Customer stories</div>
+
     <h2 id="stories-title">What early users told us.</h2>
     <div class="voices">
       <figure>
@@ -235,37 +176,90 @@
       </figure>
     </div>
   </section>
-  <section class="wrap split" id="india" aria-labelledby="india-title">
-    <div class="cities">
-      <img width="1320" height="880" src="assets/bharat-day.webp" alt="Architectural illustration inspired by New Delhi’s India Gate and Gorakhpur’s lakefront" loading="lazy" decoding="async">
-      <img width="1320" height="880" src="assets/bharat-night.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
-    </div>
-    <div>
-      <div class="kicker">Built in Bharat</div>
-      <h2 id="india-title">Our story starts in Gorakhpur.</h2>
-      <p>We founded AIVI Intelligence in eastern Uttar Pradesh. Our headquarters are in Gorakhpur, and our operations team works from New Delhi.</p>
-      <p>Our engineers work with the people who use our software, from agency teams preparing client reports to placement officers coordinating interviews.</p>
-      <a class="inline" href="https://aiviintelligence.com/team/">Meet the team <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+  <section id="india" class="passage" aria-labelledby="india-title">
+    <div class="stage">
+      <div class="stageTitle">
+        <h2 id="india-title">Great ideas can start anywhere.</h2>
+        <p>AIVI started in Gorakhpur. Today, our teams in Gorakhpur and New Delhi build AI for Bharat.</p>
+      </div>
+      <div class="lens">
+        <div class="model">
+          <img src="assets/route.webp" alt="An imagined miniature railway journey from Gorakhpur through New Delhi and out to the world">
+          <svg class="trace" viewBox="0 0 836 274" aria-hidden="true">
+            <path d="M82 240 C207 212 668 218 728 165 Q768 129 716 109"/>
+            <circle cx="743" cy="75" r="4"/>
+          </svg>
+        </div>
+      </div>
+      <div class="readout">
+        <div class="stops" role="group" aria-label="Journey stops">
+          <button type="button">Gorakhpur</button><button type="button">New Delhi</button><button type="button">Our ambition</button>
+        </div>
+        <div class="change" aria-live="polite"></div>
+      </div>
     </div>
   </section>
-  <section class="wrap split" id="faqs" aria-labelledby="faq-title">
-    <div><div class="kicker">FAQs</div><h2 id="faq-title">Questions about AIVI?</h2>
-      <a class="inline" href="https://aiviintelligence.com/faq/">All FAQs <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+  <section class="wrap" id="faqs" aria-labelledby="faq-title">
+    <h2 id="faq-title">Questions about AIVI?</h2>
+    <div class="ipad">
+      <div class="glass">
+        <div class="statusbar" aria-hidden="true">
+          <span id="tablet-clock"></span>
+          <span><svg width="15" height="12" viewBox="0 0 20 16" fill="currentColor"><path d="M0 4Q10-4 20 4L17.8 6.4Q10 .2 2.2 6.4ZM4 8Q10 3 16 8L14 10.5Q10 7 6 10.5ZM7.1 12.1Q10 9.8 12.9 12.1L10 15.5Z"/></svg>100% <i></i></span>
+        </div>
+        <aside id="inbox" aria-label="FAQ topics">
+          <div class="inboxHead">
+            <strong>Messages</strong>
+            <button type="button" class="roundKey" id="compose-new" title="New conversation" aria-label="New conversation">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M13 4H6a3 3 0 0 0-3 3v11a3 3 0 0 0 3 3h11a3 3 0 0 0 3-3v-7M18.6 2.7a1.9 1.9 0 0 1 2.7 2.7l-9.7 9.7-4 .9.9-4Z"/></svg>
+            </button>
+          </div>
+          <label class="topicSearch"><svg class="icon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15.3 15.3 6 6"/></svg><input type="search" autocomplete="off" placeholder="Search" aria-label="Search topics and questions"></label>
+          <div class="inboxRows" role="group" aria-label="Conversations"></div>
+        </aside>
+        <button type="button" class="drawerShade" aria-label="Close topics" tabindex="-1"></button>
+        <div class="chatpane">
+          <header class="recipient">
+            <button type="button" class="roundKey" id="show-topics" aria-controls="inbox" aria-expanded="true" aria-label="Toggle conversations" title="Toggle conversations">
+              <svg class="icon" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3.5"/><path d="M9 4v16M5 8h1M5 11h1M5 14h1"/></svg>
+            </button>
+            <button type="button" class="chatIdentity" aria-expanded="false" aria-controls="chat-info" title="About these replies"><span id="contact-badge"></span><b><span></span><svg class="icon" viewBox="0 0 12 16"><path d="M3 3l5 5-5 5"/></svg></b></button>
+            <button type="button" class="roundKey expandTablet" title="Expand chat" aria-label="Expand chat" aria-pressed="false">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M3 9V4a1 1 0 0 1 1-1h5m6 0h5a1 1 0 0 1 1 1v5m0 6v5a1 1 0 0 1-1 1h-5m-6 0H4a1 1 0 0 1-1-1v-5"/></svg>
+            </button>
+          </header>
+          <div class="popover" id="chat-info" hidden>
+            <strong>AIVI Assistant</strong>
+            <p>Replies come from saved AIVI FAQs. Messages stay in this tab until you reload or close it. Messages aren’t sent to our team.</p>
+            <a href="https://aiviintelligence.com/contact/">Contact our team ↗</a>
+          </div>
+          <div class="messages" role="log" aria-label="Conversation" aria-live="polite" tabindex="0"></div>
+          <div class="chatDock">
+            <div id="extras" class="popover" hidden></div>
+            <div class="starters" role="group" aria-label="Suggested questions"></div>
+            <form id="composer">
+              <button type="button" id="show-extras" class="roundKey" title="More questions" aria-label="More questions" aria-expanded="false" aria-controls="extras">
+                <svg viewBox="0 0 24 24" class="icon"><path d="M12 4v16M4 12h16"/></svg>
+              </button>
+              <div class="chatEntry">
+                <textarea rows="1" autocomplete="off" maxlength="600" placeholder="Message AIVI" aria-label="Message AIVI"></textarea>
+                <button type="submit" aria-label="Send message" disabled><svg class="icon" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button>
+              </div>
+              <button type="button" id="show-emoji" class="roundKey" title="Emoji" aria-label="Emoji" aria-expanded="false" aria-controls="extras">
+                <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.7"/><path d="M7.8 14.2q4.2 5.5 8.4 0"/><path d="M8.6 9v1m6.8-1v1" stroke-width="2.6"/></svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="questions">
-      <details><summary>What does AIVI Intelligence build?</summary><p>We build Hack My Website for website security reviews and AIVI Campus OS for interview preparation and college placements.</p></details>
-      <details><summary>Who is Hack My Website for?</summary><p>Web agencies and software teams use it to review their own or authorised client projects before launch and during ongoing maintenance.</p></details>
-      <details><summary>How can my college try Campus OS?</summary><p><a href="https://aiviintelligence.com/contact/">Request a pilot</a> with your placement team. Tell us your cohort size, placement calendar and what you’d like to try first.</p></details>
-      <details><summary>Can students practise in Hindi and English?</summary><p>Yes. Campus OS supports mock interviews in both languages, with feedback to help students prepare for their next attempt.</p></details>
-      <details><summary>How does AIVI handle data privacy?</summary><p>Our <a href="https://aiviintelligence.com/privacy/">privacy policy</a> explains how we collect and use information. For details on storage, access or retention for your institution, <a href="mailto:support@aiviintelligence.com">contact our team</a>.</p></details>
-      <details><summary>How can we partner with AIVI?</summary><p>Send a short description of your organisation and the project you have in mind to <a href="mailto:support@aiviintelligence.com">support@aiviintelligence.com</a>.</p></details>
-    </div>
+    <p class="chatFoot">Prefer to talk to someone? <a href="https://aiviintelligence.com/contact/">Contact our team ↗</a></p>
   </section>
   <section class="closing centered" aria-labelledby="closing-title">
     <h2 id="closing-title">See AIVI at work.</h2>
     <p>Bring a client project or your next placement drive to a demo with our team.</p>
     <div><a class="button" href="https://aiviintelligence.com/contact/">Book a demo <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a><a class="button" href="mailto:support@aiviintelligence.com?subject=Sales%20enquiry">Contact sales</a></div>
-    <div class="last-scene"><canvas id="evening" width="2172" height="724" aria-label="The AIVI office lit up at night"></canvas><button type="button" class="extra-pause" aria-label="Pause animation"><svg class="icon" aria-hidden="true"><use href="#pause"/></svg></button></div>
+    <div class="last-scene"><canvas id="evening" width="2172" height="724" aria-label="The AIVI office in daylight"></canvas><button type="button" class="extra-pause" aria-label="Pause animation"><svg class="icon" aria-hidden="true"><use href="#pause"/></svg></button></div>
   </section>
   </main>
   <footer>
@@ -274,7 +268,6 @@
         <h2>Products</h2>
         <a href="#hack-my-website">Hack My Website</a>
         <a href="#campus">AIVI Campus OS</a>
-        <a href="#demos">Interactive demos</a>
         <a href="#why">Why AIVI</a>
       </div>
       <div>
@@ -305,7 +298,7 @@
     </div>
     <div class="colophon">
       <div class="signature">
-        <a href="#top" aria-label="Back to AIVI home"><img src="assets/aivi.svg" width="72" height="25" alt="AIVI"></a>
+        <a href="#top" aria-label="Back to AIVI home"><img src="assets/identity.webp" alt="AIVI Intelligence"></a>
         <div>Deterministic AI for a stronger Bharat.<small>© 2026 AIVI Intelligence Private Limited</small></div>
       </div>
       <div class="policies">

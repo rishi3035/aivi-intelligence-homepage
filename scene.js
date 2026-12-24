@@ -10,16 +10,15 @@ const mix=(a,b,v)=>a+(b-a)*v, smooth=p=>p*p*(3-2*p);
 const px=n=>n+'px';
 const reduced=matchMedia('(prefers-reduced-motion:reduce)');
 let paused=reduced.matches, screen=0, before=0, journey=1, duration=.86, now=0, elapsed=0, last=0, ready=false, lastLine=-1, frameId, dirty=true;
-let W,H,dpr,home,inside,small,short,skyTop;
+let W,H,dpr,home,inside,small,short;
 const dims=[[247,249,556,172],[1365,249,560,172],[247,442,556,173],[1365,442,560,173]];
 const anchors=['top',...departments.map(d=>d.slug)];
 const studio=makeStudio(ctx);
 let architectureView;
-const dark=()=>document.documentElement.dataset.theme==='dark';
-const closing=$('#evening'),lab=$('#lab');
-const eveningContext=closing.getContext('2d'),labContext=lab.getContext('2d');
+const closing=$('#evening');
+const eveningContext=closing.getContext('2d');
 const outside=makeStudio(eveningContext);
-let labVisible=false,endingVisible=false,extrasAt=-10;
+let endingVisible=false,extrasAt=-10;
 const layers=departments.map((dept,i)=>{
  const layer=document.createElement('canvas');layer.width=1122;layer.height=350;
  const context=layer.getContext('2d');const draw=officeStudio(context,plate);
@@ -39,7 +38,6 @@ function measure(){
  const bh=bw/3;
  const offset=max(3,(H-textHeight-gap-bh)*(short?.54:small?.47:.60));
  copy.style.top=px(offset);
- skyTop=offset+textHeight+gap*.22;
  home={x:(W-bw)/2,y:offset+textHeight+gap,w:bw,h:bh};
  rect(zones,home.x,home.y,bw,bh);
  // Keep the headline, room, captions and controls in separate bands. The
@@ -81,7 +79,7 @@ function camera(){
  const cy=mix((H/2-a.y)/a.h,(H/2-b.y)/b.h,p);
  return {x:W/2-cx*w,y:H/2-cy*h,w,h,zoom:screen&&before?1-.92*sin(PI*p):mix(a.zoom,b.zoom,p)}
 }
-function shot(i,t,mode,target=ctx,night=dark(),auxiliary=false){
+function shot(i,t,mode,target=ctx,night=false,auxiliary=false){
  const l=layers[i];
  if(l.mode!==mode||l.night!==night||abs(l.stamp-t)>(mode==='detail'?.015:.047)||dirty){
    l.draw(i,t,!auxiliary&&screen===i+1?elapsed:t+i*1.8,mode,night);l.night=night;l.stamp=t;l.mode=mode
@@ -116,25 +114,20 @@ function render(){
  if(!ready)return;
  const v=camera();
  ctx.clearRect(0,0,W,H);
- if(dark()&&(!screen||!before)&&v.zoom<.7){
-   ctx.save();ctx.globalAlpha=1-clamp(v.zoom/.7);
-   architectureView.sky(ctx,now,W*.055,skyTop,W*.89,home.y+home.h*.222-skyTop,small?.86:1);
-   ctx.restore()
- }
  const crop=smooth(clamp((v.zoom-.77)/.23));
  ctx.save();
  if(crop>.0001){
    ctx.beginPath();ctx.roundRect(inside.x*crop,inside.y*crop,mix(W,inside.w,crop),mix(H,inside.h,crop),18*crop);ctx.clip()
  }
  ctx.translate(v.x,v.y);ctx.scale(v.w/2172,v.h/724);
- if(journey<1||!screen)architectureView.draw(ctx,now,dark());
+ if(journey<1||!screen)architectureView.draw(ctx,now,false);
  for(let i=0;i<4;i++){
    const [x,y,w,h]=dims[i];
    if(v.x+(x+w)*v.w/2172<0||v.x+x*v.w/2172>W||v.y+(y+h)*v.h/724<0||v.y+y*v.h/724>H)continue;
    if(journey===1&&screen&&i!==screen-1)continue;
    shot(i,now,v.zoom>.64?'detail':'small');
  }
- if((!screen||journey<1)&&v.zoom<.94)street(now,ctx,studio,dark());
+ if((!screen||journey<1)&&v.zoom<.94)street(now,ctx,studio,false);
  ctx.restore();
  const intro=1-clamp(v.zoom*3.4);
  copy.style.opacity=screen&&before?0:intro;
@@ -161,28 +154,21 @@ function dialogue(room){
 function extraScenes(){
  if(!dirty&&now-extrasAt<.054)return;
  extrasAt=now;
- if(labVisible){
-   shot(3,now,'detail',null,dark(),true);
-   labContext.drawImage(layers[3].layer,262,0,607,350,0,0,lab.width,lab.height);
- }
  if(endingVisible){
    const c=eveningContext;
    c.clearRect(0,0,2172,724);
-   architectureView.sky(c,now,44,2,2084,123,1.8);
-   architectureView.draw(c,now,true);
-   for(let i=0;i<4;i++)shot(i,now,'small',c,true,true);
-   street(now,c,outside,true);
+   architectureView.draw(c,now,false);
+   for(let i=0;i<4;i++)shot(i,now,'small',c,false,true);
+   street(now,c,outside,false);
  }
 }
 const observe=new IntersectionObserver(entries=>{
  for(const e of entries){
-   if(e.target===lab)labVisible=e.isIntersecting;
-   else endingVisible=e.isIntersecting;
+   endingVisible=e.isIntersecting;
  }
  dirty=true;run()
 });
-observe.observe(closing);observe.observe(lab);
-window.addEventListener('lightingchange',()=>{dirty=true;extrasAt=-10;run()});
+observe.observe(closing);
 function tick(time){
  frameId=0;
  const dt=last?min((time-last)/1000,.1):0;
@@ -191,11 +177,11 @@ function tick(time){
  if(!paused)now+=dt;
  if(journey<1){journey=min(1,journey+dt/duration);if(journey>=1){before=screen;lastLine=-1;dirty=true}}
  else if(!paused)elapsed+=dt;
- if(endingVisible||labVisible)extraScenes();
+ if(endingVisible)extraScenes();
  if(scrollY<H+4)render();else dirty=false;
  if(!paused||journey<1)run()
 }
-function run(){if(ready&&!frameId&&!document.hidden&&(scrollY<H+4||labVisible||endingVisible))frameId=requestAnimationFrame(tick)}
+function run(){if(ready&&!frameId&&!document.hidden&&(scrollY<H+4||endingVisible))frameId=requestAnimationFrame(tick)}
 function setPaused(value){
  paused=value;const label=value?'Play animation':'Pause animation';
  motion.setAttribute('aria-label',label);motion.title=label;
@@ -255,7 +241,7 @@ function move(d){if(journey>=1){if(screen===4&&d>0)products('recognition');else 
 window.addEventListener('scroll',()=>{
  const reading=scrollY>20;
  document.body.classList.toggle('reading',reading);
- if(scrollY<H+4||labVisible||endingVisible)run()
+ if(scrollY<H+4||endingVisible)run()
 },{passive:true});
 let wheelTime=-2000,total=0,lastWheel=-2000,touchX=0,touchY=0;
 window.addEventListener('wheel',e=>{
@@ -297,7 +283,7 @@ window.addEventListener('keydown',e=>{
    else if(nav.classList.contains('open'))menu(false);
    else if(scrollY===0)go(0);return
  }
- if(scrollY>0||e.target.closest('.transcript,nav,#theme'))return;
+ if(scrollY>0||e.target.closest('.transcript,nav'))return;
  if(e.key==='Home'){e.preventDefault();go(0);return}
  if(e.key===' '&&e.target.closest('button,a'))return;
  const direction={ArrowUp:-1,ArrowLeft:-1,PageUp:-1,ArrowDown:1,ArrowRight:1,PageDown:1,' ':e.shiftKey?-1:1}[e.key];
@@ -311,7 +297,7 @@ reduced.addEventListener('change',e=>setPaused(e.matches));
 transcript.querySelector('div').innerHTML=departments.map(d=>'<h3>'+d.name+'</h3>'+dialogue(d)).join('');
 go(max(0,anchors.indexOf(location.hash.slice(1))),false);
 setPaused(paused);
-Promise.all([building.decode(),plate.decode(),$('#securityLogo').decode(),$('#campusLogo').decode(),document.fonts.ready]).then(()=>{
+Promise.all([$(".brand img").decode(),building.decode(),plate.decode(),$('#securityLogo').decode(),$('#campusLogo').decode(),document.fonts.ready]).then(()=>{
  architectureView=architecture(building);ready=true;measure();render();building.hidden=true;tour.classList.add('ready');const initial=location.hash.slice(1);if(initial&&!anchors.includes(initial))document.getElementById(initial)?.scrollIntoView();run()
 });
 })();
