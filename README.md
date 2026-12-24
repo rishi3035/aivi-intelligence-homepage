@@ -1,22 +1,25 @@
 # AIVI Intelligence homepage
 
-A static homepage with an interactive four-room office, Hack My Website and AIVI Campus OS product sections, and company links. All illustrations, logos and fonts are local. No build step, service keys, dashboards or video players are required.
+The site ships as static HTML, CSS, JavaScript and local assets. To preview it, run `python3 -m http.server 8080` from the directory containing `index.html` and open [localhost](http://localhost:8080/). There is no build step.
 
-## Run locally
+## Office tour
 
-From the repository root, run `python3 -m http.server 8080` and open http://localhost:8080/. To deploy, serve this directory as static files with `index.html` as the entry point.
+Scroll through the four departments, select a room directly or use the tour controls. The theme switch changes the entire page, including the sky, trees and indoor lighting. Pause animation with the round control. Reduced motion preferences are respected.
 
-## Navigation
+## Interactive films
 
-Scroll, swipe vertically or use the arrow keys to visit Cybersecurity, Campus OS, Sales and Development. The next step opens the product sections. Room links, the Product menu and the footer take visitors directly to each destination. The animation respects reduced motion and includes a pause control and a keyboard-accessible transcript.
+The Demos section includes two 18-second silent motion graphics walkthroughs with sample data. Select a step, play or pause, or drag the timeline. Campus OS includes English and Hindi versions of its interview. Playback pauses when the film goes out of view.
 
-## Editing
+- `index.html`, `site.css` and `brand.css` contain the page copy, layout and visual design.
+- `scene.js`, `atmosphere.js`, `cast.js` and `rooms.js` draw and animate the office. `theme.js` manages the colour scheme.
+- `examples.js` controls the player. `film.js` draws the graphics for offline rendering and provides a canvas fallback in browsers without H.264 support.
+- `assets/` contains the web fonts, illustrations, logos, video posters and MP4 files. The Built in Bharat day and night illustrations combine architectural elements from New Delhi and Gorakhpur in an imagined cityscape.
 
-- `index.html` contains the navigation, product copy, footer and accessibility labels.
-- `site.css` contains the typography, responsive layouts and controls.
-- `scene.js` handles scrolling, the camera, navigation and dialogue timing.
-- `rooms.js` contains the department scripts, office activity and presentation boards.
-- `cast.js` draws the animated characters on Canvas.
-- `assets/` contains the artwork, logos, Inter fonts and font licence.
+## Optional film rendering
 
-Office conversations and on-screen figures are illustrative. The product buttons link to the AIVI website.
+The rendered videos are included. To change them, edit `film.js`. Install Node.js, FFmpeg with libx264, and the Inter and Noto Sans Devanagari fonts. Run the following from the repository root to regenerate the three videos and two posters.
+
+```sh
+npm install --no-save @napi-rs/canvas
+node scripts/render-films.cjs
+```

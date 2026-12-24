@@ -1,4 +1,4 @@
-/* The people are drawn as articulated figures, in a common 1400 x 560 stage.
+/* The people are drawn as articulated figures, in local coordinates around the hip.
    Each actor has independent head, gaze, hand, speech and gait clocks. */
 function makeStudio(c){
 const {sin,cos,PI,abs,min,max,sqrt,atan2}=Math, tau=2*PI;
@@ -70,7 +70,8 @@ function face(i,t,speak,gaze,tilt){
   const [shirt,pants,k,style,acc]=clothes[i], skin=skinTones[k];
   const hair=gradient(-23,-30,12,34,'#47352c','#241d1c','#120f15','#28201e');
   const lady=style==='bun'||style==='long';
-  at(3,-132,tilt, lady?.67:.72,.72);
+  const tiltScale=.97+.022*sin(t*.78+i);
+  at(4+gaze*2,-128+1.7*cos(t*2.2+i),tilt,(lady?.625:.66)*tiltScale,.659);
   if(style==='bun'){oval(-22,-23,15,16,hair);oval(-21,-24,10,11,'#ffffff08');line(-23,-11,-13,-21,shirt[2],3)}
   if(style==='long'){path('M-24 -11 Q-39 44 -28 50 Q-11 59 6 40 L4 -5Z',hair)}
   oval(-3,-4,28,32,hair);
@@ -87,7 +88,7 @@ function face(i,t,speak,gaze,tilt){
   if(acc.includes('beard'))path('M-9 1 Q-3 14 7 13 Q16 5 26 12 L25 22 Q26 34 13 34 Q-10 35 -12 9Z',hair);
   oval(-12,6,6.8,8,skin[2]);oval(-12,6,3.7,4.5,skin[1]);
   if(acc.includes('gold'))oval(-13,14,2.7,3.4,'#ffd27d');
-  const blink=(t+i*.748)%3.47, lift=speak?1.5+sin(t*8):0;
+  const blink=(t+i*.748)%(3.2+.27*(i%6)), lift=speak?1.5+sin(t*8):0;
   const ex=12+gaze*2.2;
   at(ex,-.4);
   at(0,-6-lift,.04+.12*sin(t*1.3));
@@ -102,7 +103,7 @@ function face(i,t,speak,gaze,tilt){
     path('M1 -3Q2 -7 19 -5 L22 -3Q24 11 13 11Q1 11 1 -3Z','#79daff15','#29252a',2.1);
     line(23,-2,27,-2,'#29252a',2);line(5,0,9,-3,'#fff9',1.3)
   }
-  const open=speak?(1+sin(34*t+1.3*sin(t*11)))*2.3+.5:0;
+  const open=speak?(1+sin(23*t+1.35*sin(t*9)))*2.35*min(1,max(0,1.15+1.5*cos(t*5))):0;
   at(17,17);
   c.beginPath();c.moveTo(-6,-1);c.quadraticCurveTo(-2,1,6,-1);c.quadraticCurveTo(3,4+open*2,-6,-1);c.fillStyle='#522520';c.fill();
   if(open>1.7){line(-3,.7,4,.8,'#fff7eb',1.9);oval(1,open+.35,2.9,1,'#de8267')}
@@ -116,24 +117,29 @@ function face(i,t,speak,gaze,tilt){
 }
 function leg(foot,knee,shoe,pants,back){
   const b=back?['#12151b',pants[0],pants[1],pants[0]]:pants;
-  limb([0,-3],knee,22,14,b);
-  limb(knee,foot,14.5,10,b);
+  limb([0,-3],knee,21,14,b);
+  limb(knee,foot,14.3,10.8,b);
+  at(...knee,atan2(knee[0]-foot[0],foot[1]-knee[1]));
+  path('M-12 -4Q-2 5 9 2L-10 9ZM-8 12L11 6L6 11Z','#100f181f');
+  line(5,13,4,56,'#ffffff14',1.2);end();
   at(...foot,shoe);
   path('M-10 -4 L9 -5 L14 4 L28 9 Q35 11 32 16 L-13 16Z',gradient(0,0,0,16,'#343135','#16151b','#302825'));
   path('M-13 13 Q10 16 33 12 L32 17 Q10 19 -13 17Z',back?'#9e9a8d':'#e6e2d9');
   line(10,2,15,3,'#fff9',1.3);line(10,5,15,6,'#fff9',1.3);end()
 }
 function arm(target,shirt,skin,back,pose,clock){
-  const start=back?[7,-87]:[-7,-86],elbow=joint(start,target,54,48,-1);
+  const start=back?[7,-87]:[-7,-86],elbow=pose==='phone'?[19+2*sin(clock*1.85),-67+2*cos(clock)]:joint(start,target,54,48,-1);
   const cloth=back?[shirt[0],shirt[0],shirt[1]]:shirt;
-  limb(start,elbow,14,11.7,cloth);
+  limb(start,elbow,14.6,11.35,cloth);
+  at(...start,atan2(start[0]-elbow[0],elbow[1]-start[1]));
+  path('M-11 27 Q3 34 9 29 L-7 37Z M-9 43L10 38L6 44Z','#10162119');end();
   const mid=[elbow[0]*.26+target[0]*.74,elbow[1]*.26+target[1]*.74];
   limb(elbow,target,9.8,6.3,skin);limb(elbow,mid,12,9.3,cloth);
   at(...mid,atan2(elbow[0]-target[0],target[1]-elbow[1]));
   box(-10,-5,20,8,2,gradient(-10,0,10,0,...cloth));
   if(!back&&pose!=='walk'){box(-7,6,14,5,1,'#2b2a31');box(-1,4,8,9,2,'#111521');box(1,5,5,6,1,'#506076')}
   end();
-  const r=pose==='talk'?-.22+sin(clock*5)*.14:pose==='point'?-.52:pose==='type'?.13:pose==='phone'?-1.17:atan2(target[1]-elbow[1],target[0]-elbow[0]);
+  const r=pose==='talk'?-.22+sin(clock*5)*.14:pose==='point'?-.52:pose==='type'?.13:pose==='phone'?-1.4:pose==='walk'?1.15+.14*sin(clock*5):atan2(target[1]-elbow[1],target[0]-elbow[0]);
   at(...target,r);
   oval(6,0,11,7,gradient(-2,6,10,-5,skin[1],skin[2],skin[3]));
   if(pose==='talk'||pose==='point'){
@@ -157,40 +163,67 @@ function chair(){
 }
 function human({x,y,size=1,id=0,facing=1,time=0,pose='idle',say=false,phase=0,look=0,seated=false,gesture=1,point=0}){
  const t=time+id*.613,[shirt,pants,tone,cut,acc]=clothes[id],skin=skinTones[tone],walking=pose==='walk';
- const swing=cos((phase-.044)*tau),bob=walking?-3.3*cos(2*phase*tau):.75*sin(t*2.8);
- const hip=seated?106:walking?161+bob:157;
+ const swing=cos((phase-.044)*tau);
+ const transfer=sin(.95*t+id)+.65*cos(1.7*t);
+ const bob=walking?-3.6*cos(2*(phase-.075)*tau):.86*sin(t*2.86);
+ const shift=walking?1.5*sin(phase*tau):seated?0:transfer*2.2;
+ const build=[.96,.92,1.06,1,.94,1.05][id%6];
+ const hip=seated?106:walking?159+bob:157+bob*.4;
  at(x,y,0,size*facing*.88,size);
  c.lineCap='round';c.lineJoin='round';
- depth(0,-1,seated?96:75,10,.42);c.translate(0,-hip);
+ depth(0,-1,seated?96:75,10,.38);
+ if(!seated){
+   depth(-6,1,57,5,.36);
+   if(!walking){depth(-18,0,23,4,.64);depth(31,0,23,4,.6)}
+ }
+ c.translate(shift,-hip);
  if(seated)chair();
  for(let j=0;j<2;j++){
    let foot,knee,shoe=0;
    if(walking){
      const q=(phase+j*.5)%1;
      // Feet remain planted during the stance phase. The rear heel lifts first.
-     const progress=(q-.58)/.42;
-     const sx=q<.58?54-108*q/.58:-54*cos(progress*PI)-9*sin(progress*tau);
-     const up=q<.45?0:q<.58?(q-.45)*100:13*(1-progress)+13*sin(progress*PI);
-     shoe=q<.45?-.14*max(0,1-q*8):q<.58?(q-.45)*4:.34*cos(progress*PI)+.17+.13*sin(progress*PI);
-     foot=[sx,hip-17-up];knee=joint([0,-3],foot,76,75,1)
+     const u=max(0,(q-.56)/.44);
+     // Constant world speed on the ground. The swing curve matches that
+     // velocity at take-off and contact, with knee flexion early in swing.
+     const stride=204;
+     const sx=q<.56?stride*(.28-q):stride*(-.28+u*u*(3-2*u)-.44*u);
+     const heel=min(1,max(0,(q-.44)/.12));
+     shoe=q<.56?-.125*max(0,1-q*8)+.42*heel:.42*cos(PI*u)+.295*u+.23*sin(tau*u);
+     const up=q<.56?11.4*heel:11.4*(1-u)+sin(PI*u)*(15+6*cos(PI*u));
+     foot=[sx-shift,hip-17-up];knee=joint([0,-3],foot,78,75,1)
    }else if(seated){
      foot=[j?49:94,hip-17];knee=[j?62:76,9]
    }else{
-     foot=[j?-23:26,hip-17];knee=[j?-6:20,65]
+     foot=[(j?-21:25)-shift,hip-17];knee=[(j?-7:19)-shift*.56,66+bob*.2]
    }
    leg(foot,knee,shoe,pants,!j)
  }
  if(seated){line(-46,-1,-25,-23,'#24232a',7);box(-48,-28,55,8,4,'#17181d')}
  const typing=pose==='type',pointing=pose==='point',reading=pose==='tablet',phone=pose==='phone';
- const gesturing=pose==='talk'||(gesture>0&&say&&!typing&&!phone);
- const lean=walking?.045+sin(phase*tau)*.014:typing?.097+.035*sin(t*3.3):seated?.035+.032*sin(t*2):.015*sin(t*2.3);
- at(0,0,lean);
- const far=walking?[swing*32+9,7-abs(swing)*8]:typing?[82,-47+sin(t*22)*2.8]:seated?[77,-41]:reading?[64,-64]:[24,5];
+ const readingBeat=(t*1.03+id)%9;
+ const focus=typing?max(0,sin(.91*t+.2*id))**7:0;
+ const speaking=gesture*Number(say);
+ const breath=sin(2.5*t)+.28*sin(4.6*t);
+ const glide=(sin(t*1.55+id)+1)*.5;
+ const lean=walking?.051+sin(phase*tau)*.018:typing?.071+.018*breath-.072*focus:seated?.04+.03*sin(t*1.32):.014*transfer+.038*speaking+.014*breath;
+ at(0,-.74*breath,lean,build,1);
+ const tapping=.45+.55*max(0,sin(t*3));
+ const far=walking?[-swing*37+12,6-abs(swing)*10-swing*2]:typing?[80+4*sin(t*5.1),-37+sin(t*22)*2.5*tapping]:seated?[78,-35]:reading?[67,-63+2*breath]:[22+6*glide+26*speaking,4-35*speaking];
+
  arm(far,shirt,skin,true,typing?'type':'rest',t);
  if(cut==='long'){oval(-20,-99,26,50,'#261c1c')}
- box(-10,-131,23,47,6,gradient(-10,0,10,0,...skin));
+ box(-10,-127,23,46,6,gradient(-10,0,10,0,...skin));
  path('M-9 -103 Q-33 -99 -29 -64 Q-26 -34 -32 1 Q-34 12 -16 10 L33 8 Q31 -13 29 -30 Q36 -93 15 -100 L11 -104 Q0 -96 -9 -103Z',gradient(-31,-58,32,-58,...shirt));
  path('M-30 -12 Q-5 -4 19 -22 Q-5 -10 -30 -22Z M-26 -48 Q-12 -28 6 -34 Q-14 -29 -26 -36Z','#14121c19');
+ // Tailored hems, seams and an inset shirt collar.
+ path('M-11 -103Q0 -96 12 -104L17 -92L11 -79Z',shirt===snow?'#e3e4e7':'#f0ebe4');
+ path('M-12 -104L11 -80L6 -72L-22 -96Z M13 -104L22 -98L16 -84Z',shirt[2]);
+ path('M10 -79Q25 -53 23 5 M-29 5L28 4',null,'#14151c44',1.55);
+ path('M-17 -86Q-8 -100 3 -91L-6 -88Z M-20 -11L4 -17L-13 -8Z','#ffffff23');
+ if(!acc.includes('bag')){
+   for(let y=-60;y<0;y+=20)oval(22+(y<-55?-3:1),y,1.6,1.4,shirt[0]);
+ }
  if(acc.includes('id')){
     path('M-11 -106 L8 -89 L1 -81 L-18 -99Z M12 -104 L22 -94 L17 -86 L8 -90Z',shirt[2]);
     path('M-9 -103 L19 -52 L18 -99',null,'#1d2029',3);box(11,-54,20,27,2,'#fff');box(11,-54,20,6,1,'#2972c6');box(14,-45,8,8,2,'#92a6ba');box(14,-34,14,2,1,'#ccc')
@@ -201,20 +234,22 @@ function human({x,y,size=1,id=0,facing=1,time=0,pose='idle',say=false,phase=0,lo
    path('M-42 -80 Q5 -135 8 -68 Q12 -33 -33 -24',null,'#171b25',9)
  }
  if(reading){
-   at(65,-70,.23);box(-19,-26,43,61,4,'#41434d');box(-19,-26,4,61,2,'#a5a4a7');oval(0,4,4,5,'#888a8d');end()
+   at(65,-70+2*breath,.195+.055*glide);box(-19,-26,43,61,4,'#41434d');box(-19,-26,4,61,2,'#a5a4a7');oval(0,4,4,5,'#888a8d');end()
  }
+ const listen=max(0,cos(t*1.42))**8;
+ const nod=(walking?.018*cos(tau*phase*2):say?.061*sin(t*6)+.025*cos(t*13):.028*sin(t*1.5)+.10*listen*sin(t*8))+look+(typing?.039+focus*.19:reading?(say?.012:.26*min(1,max(0,(readingBeat-1)*3),max(0,(7-readingBeat)*3))):0);
+ face(id,t,say,.63*sin(t*1.78)+.13*sin(5*t),nod);
  if(phone){
-   at(2,-133,-.15);box(-7,-20,18,45,4,'#18191f');box(-5,-19,4,40,2,'#61626a');end()
+   at(-5,-127,-.22);box(-7,-18,15,38,3,'#151820');box(-6,-17,2,34,1,'#788499');oval(2,-13,2,2,'#647186');end()
  }
- const nod=(say?.071*sin(t*6)+.018*cos(t*14):.035*sin(t*2.1)+.052*max(0,sin(t*1.62))*sin(t*7))+look+(typing?.13+.04*sin(t*5):reading?(say?.04:.18):0);
- face(id,t,say,sin(t*2)*.5,nod);
- const near=walking?[-swing*32+5,4-abs(swing)*6]:typing?[76,-45+sin(t*27)*2.9]:phone?[-4,-128]:reading?[53,-57]:seated?[70,-42+sin(t*2)*2]:[4+2*cos(t),9];
+ const mouse=typing?max(0,cos(t*1.1))**4:0;
+ const near=walking?[swing*36+6,7-abs(swing)*12-swing*6]:typing?[65+10*mouse+4*sin(t*4.3),-35+sin(t*26)*2.65*tapping-2*mouse]:phone?[-7,-116]:reading?[53,-57+2*breath]:seated?[68,-34+sin(t*2)*2]:[5+3*cos(t),9];
  const weight=(pose==='talk'||pointing||say)?gesture:0;
  if(weight>0){
-   const handX=72+7*sin(t*3), handY=-69+18*sin(t*3.4)+13*cos(t*2);
+   const handX=65+11*sin(t*3), handY=-66+14*sin(t*3.4)+14*cos(t*2);
    const aim=pointing?point:0;
-   near[0]+=(handX+(85-handX)*aim-near[0])*weight;
-   near[1]+=(handY+(-128+12*sin(t*2.3)-handY)*aim-near[1])*weight;
+   near[0]+=(handX+(80-handX)*aim-near[0])*weight;
+   near[1]+=(handY+(-125+9*sin(t*2.3)-handY)*aim-near[1])*weight;
  }
  arm(near,shirt,skin,false,weight>.37?(pointing&&point>.65?'point':'talk'):pose,t);
  end();end()
