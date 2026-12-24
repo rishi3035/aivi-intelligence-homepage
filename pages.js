@@ -1,0 +1,12 @@
+(()=>{'use strict';
+const q=s=>document.querySelector(s),nav=q('#nav'),toggle=q('.toggle'),product=q('#product'),links=q('#links');
+const drop=open=>{links.hidden=!open;product.setAttribute('aria-expanded',String(open))};
+const menu=open=>{nav.classList.toggle('open',open);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close navigation':'Open navigation');if(!open)drop(false)};
+toggle.addEventListener('click',()=>menu(!nav.classList.contains('open')));
+product.addEventListener('click',()=>drop(links.hidden));
+document.addEventListener('click',e=>{if(!e.target.closest('.dropdown'))drop(false);if(!e.target.closest('.nav-bar'))menu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!links.hidden){drop(false);product.focus()}else if(nav.classList.contains('open')){menu(false);toggle.focus()}}});
+const f=q('#enquiry');
+if(f)f.addEventListener('submit',e=>{e.preventDefault();if(!f.reportValidity())return;const d=new FormData(f),kind=d.get('category');const subject='AIVI enquiry — '+kind,body='Name: '+d.get('name')+'\nWork email: '+d.get('email')+'\nPhone: '+(d.get('phone')||'Not provided')+'\nCategory: '+kind+'\n\n'+d.get('message');
+const uri='mailto:support@aiviintelligence.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);q('#email-draft').href=uri;q('#email-status').hidden=false;location.href=uri;});
+})();
