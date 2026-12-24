@@ -3,15 +3,15 @@
 const root=document.querySelector('.journey')
 const $=s=>root.querySelector(s),all=s=>[...root.querySelectorAll(s)]
 const shell=$('.story-shell'),pin=$('.story-pin'),canvas=$('.action'),pan=$('.pan'),house=$('.base-view')
-const chapters=all('.chapter'),tabs=all('.room-key'),switches=all('.switch button'),pause=$('.pause')
+const chapters=all('.chapter'),tabs=all('.room-key'),pause=$('.pause')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const short=matchMedia('(max-height:585px),(max-width:340px) and (max-height:670px)')
-const notes=$('.note'),notify=all('.note span'),screen=$('.zoom-screen img'),dialog=$('dialog')
+const voices=$('.voices-now'),screen=$('.zoom-screen img'),dialog=$('dialog')
 const {min,max,round,floor}=Math,limit=(v,end=1)=>max(0,min(end,v))
 const ease=v=>v*v*(3-2*v)
 let step=-1,room=-1,solved=false,paused=reduced.matches,clock=0,entered=0
-let painter,frame=0,last=0,onstage=true,renderRoom=-1,transition,overlay
-let speech=-1,lastNotice=-1
+let painter,frame=0,last=0,onstage=true,renderRoom=-1,transition
+let speech=-1
 shell.classList.add('loading')
 const rooms=new Image()
 rooms.src='/assets/'+root.dataset.kind+'-rooms.webp'
@@ -48,15 +48,14 @@ function select(next){
    if(i===room)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current')
    el.style.setProperty('--played',i<room||i===room&&solved?'100%':i===room?'50%':'0%')
  })
- switches.forEach(el=>el.setAttribute('aria-pressed',+el.dataset.go===step))
  $('.progress').textContent=step+' / 8'
- $('[data-move="1"]').textContent=step===8?'View product':solved?'Next room':'See solution'
+ $('[data-move="1"]').textContent=step===8?'Finish':'Next'
  $('.announcement').textContent=ch?ch.querySelector(solved?'.answer h2':'.problem h2').textContent:$('h1').textContent
- if(overlay){chapters[+overlay.dataset.owner].append(overlay);overlay=null}
+ voices.replaceChildren()
  if(ch){
-   overlay=ch.querySelector(solved?'.receipt-demo':'.dialogue')
-   overlay.dataset.owner=room
-   pan.append(overlay)
+   const rows=ch.querySelector('template').content.children
+   const start=solved?2:0
+   voices.append(rows[start].cloneNode(true),rows[start+1].cloneNode(true))
  }
  if(previous!==room){
    transition=paused||reduced.matches?null:{start:clock,from:previous,to:room}
@@ -64,8 +63,7 @@ function select(next){
  }else transition=null
  renderRoom=room
  entered=clock
- lastNotice=speech=-1
- notes.classList.remove('show')
+ speech=-1
  fit()
  request()
 }
@@ -75,7 +73,7 @@ function motion(){
  pause.querySelector('use').setAttribute('href',paused?'#play':'#pause')
  shell.classList.toggle('paused',paused)
  if(paused)transition=null
- last=0;speech=-1;lastNotice=-1;request()
+ last=0;speech=-1;request()
 }
 function request(){if(!frame&&onstage&&painter)frame=requestAnimationFrame(tick)}
 function tick(now){
@@ -96,22 +94,16 @@ function tick(now){
  }
  const age=max(0,clock-entered)
  painter(clock,renderRoom,solved,zoom,age)
- if(overlay){
-   overlay.style.visibility=transition?'hidden':'visible'
-   if(!solved){
-     const turn=floor(age/3.8)%2
-     if(turn!==speech){
-       speech=turn
-       Array.from(overlay.children).forEach((s,i)=>s.classList.toggle('talking',paused||i===turn))
-     }
+ if(room>=0){
+   voices.style.visibility=transition?'hidden':'visible'
+   const turn=floor(age/3.8)%2
+   if(turn!==speech){
+     speech=turn
+     Array.from(voices.children).forEach((el,i)=>{
+       el.classList.toggle('speaking',i===turn)
+       el.setAttribute('aria-hidden',i!==turn)
+     })
    }
- }else{
-   const n=floor(age/4.8)%2
-   if(n!==lastNotice){
-     lastNotice=n;notes.classList.toggle('side',!!n)
-     notify.forEach((s,i)=>s.hidden=i!==n)
-   }
-   notes.classList.toggle('show',!transition&&(paused||age%4.8<4.27))
  }
  if(!paused)request()
 }

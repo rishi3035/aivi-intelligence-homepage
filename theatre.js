@@ -5,7 +5,7 @@ function theatre(canvas,house,rooms,college){
  const {human,at,end,box,path,depth,oval,line,gradient}=studio
  const {min,max,abs,sin,cos,PI}=Math
  const clamp=v=>min(1,max(0,v)),mix=(a,b,u)=>a+(b-a)*u
- const cast=college?[[9,3],[2,5],[15,5],[5,0]]:[[9,3],[0,4],[3,2],[4,9]]
+ const cast=college?[[9,3],[4,5],[1,5],[5,0]]:[[9,3],[0,4],[3,13],[4,9]]
  const points=college?[[548,370],[1460,370],[1460,609],[548,609]]:[[560,345],[1450,345],[1450,595],[560,595]]
  let t=0,roomId=-1
  function walk(id,from,to,base,s,offset,speed){
@@ -93,7 +93,7 @@ function theatre(canvas,house,rooms,college){
  }
  function inside(i,solved,w,h,age){
    const sx=i===1||i===2?839:3,sy=i>=2?473:3
-   const ratio=w/h, W=max(705,min(1140,450*ratio)),H=W/ratio
+   const ratio=w/h, W=max(705,min(1410,450*ratio)),H=W/ratio
    const y=H*.91
    at(0,0,0,w/W,h/H)
    const target=W/H
@@ -119,8 +119,8 @@ function theatre(canvas,house,rooms,college){
    // 1:1s, a presentation, typing, then two people in the interview room.
    const leftAction=i===1?(college?'phone':'type'):i===2?'type':first?'talk':'idle'
    const rightAction=i===0?'tablet':i===1?'tablet':i===2&&college?'type':!first?'talk':'idle'
-   still(a,xa,y,1,s,leftAction,first&&!solved,seatLeft)
-   still(b,xb,y,-1,s*.985,rightAction,!first&&!solved,seatRight)
+   still(a,xa,y,1,s,leftAction,first,seatLeft)
+   still(b,xb,y,-1,s*.985,rightAction,!first,seatRight)
    const deskY=y-s*132
    at(W*.5,deskY,0,s,s)
    const edge=(W*.28-40*s)/s
