@@ -38,3 +38,7 @@
  .jobs .job-list button{padding:16px 19px}
  .jobs .form-fields .field-pair{grid-template-columns:minmax(0,1fr)}
 }
+.career-office{position:relative;width:min(94.5vw,2172px);margin:clamp(24px,3vw,48px) auto 0;padding-bottom:20px}
+.career-office :is(canvas,img){display:block;width:100%;height:auto}
+.career-office .extra-pause{right:0;bottom:0;background:var(--tint);color:var(--ink)}
+@media(max-width:600px){.career-office{width:100%;padding-bottom:36px}.career-office .extra-pause{right:5%}}

@@ -237,3 +237,29 @@ function officeStudio(c,plate){
  }
  return draw
 }
+
+function street(t,ctx,studio,night){
+ const {min,max,sin,cos}=Math,clamp=v=>max(0,min(1,v));
+ const {human,line,box,oval,at,end}=studio;
+ function walker(i,dir,start,speed,s,base){
+   const p=(speed*t+start)%2260;
+   const x=dir===1?p-44:2217-p;
+   ctx.save();ctx.globalAlpha=clamp(min(x,2172-x)/85);
+   human({x,y:base,id:i,size:s,facing:dir,time:t,pose:'walk',phase:p/(204*s*.88)});
+   ctx.restore()
+ }
+ human({x:949,y:619,id:4,size:.335,facing:1,time:t,pose:t%7<3.8?'talk':'idle',say:t%7<3.8,gesture:clamp(min(t%7,3.8-t%7)*2.7)});
+ human({x:1017,y:621,id:6,size:.319,facing:-1,time:t,pose:'tablet',say:t%7>=3.8,gesture:clamp(min(t%7-3.8,7-t%7)*2.7)});
+ walker(17,-1,443,67,.335,624);walker(19,1,315,72,.355,627);
+ walker(16,1,1310,63,.33,626);walker(18,-1,1580,76,.37,632);
+ if(night)return;
+ // Small birds alternate a few wing beats and a glide over the roof.
+ for(let i=0;i<3;i++){
+  const q=(t*86+142+i*54)%2440;
+  at(q-65,74+i*9+sin(t*1.6+i*.64)*9,.055,1-i*.13,1-i*.13);
+  let f=sin(t*11+i*2.8)*max(.23,cos(.91*t+i*.4));
+  oval(0,0,5,1.75,'#53545b');line(-.5,0,-9,-4+7*f,'#474751',2);line(-9,-4+7*f,-16,-4+11*f,'#474751',1.15);
+  line(1,0,7,-5+7*f,'#54545c',1.8);line(7,-5+7*f,12,-5+9*f,'#54545c',1.1);
+  end()
+ }
+}

@@ -45,3 +45,44 @@
    else if(mobile.matches)board.querySelector('.show-jobs').click()
  })
 })()
+
+;(()=>{
+ const wrap=document.querySelector('.career-office')
+ const house=wrap.querySelector('img'),canvas=wrap.querySelector('canvas'),button=wrap.querySelector('button')
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ let paused=reduced.matches,visible=false,frame=0,previous=0,t=0
+ Promise.all([...wrap.querySelectorAll('img'),document.querySelector('.brand img')].map(img=>img.decode())).then(()=>{
+   const ctx=canvas.getContext('2d'),studio=makeStudio(ctx),front=architecture(house)
+   const layer=document.createElement('canvas')
+   layer.width=1122;layer.height=350
+   const room=officeStudio(layer.getContext('2d'),document.getElementById('office'))
+   const bays=[[247,249,556,172],[1365,249,560,172],[247,442,556,173],[1365,442,560,173]]
+   function draw(){
+     ctx.clearRect(0,0,2172,724)
+     front.draw(ctx,t,false)
+     bays.forEach((rect,i)=>{
+       room(i,t,t+i*1.8,'small',false)
+       ctx.drawImage(layer,...rect)
+     })
+     street(t,ctx,studio,false)
+   }
+   function tick(now){
+     if(now-previous>=50){
+       t+=Math.min(.1,(now-previous)/1000);previous=now;draw()
+     }
+     frame=requestAnimationFrame(tick)
+   }
+   function sync(){
+     cancelAnimationFrame(frame)
+     button.setAttribute('aria-label',paused?'Play animation':'Pause animation')
+     button.querySelector('use').setAttribute('href',paused?'#play':'#pause')
+     if(visible&&!paused&&!document.hidden)frame=requestAnimationFrame(tick)
+   }
+   draw()
+   house.hidden=true;canvas.hidden=button.hidden=false
+   button.onclick=()=>{paused=!paused;sync()}
+   reduced.addEventListener('change',()=>{paused=reduced.matches;sync()})
+   document.addEventListener('visibilitychange',sync)
+   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(canvas)
+ }).catch(()=>{house.hidden=false;canvas.hidden=button.hidden=true})
+})()
