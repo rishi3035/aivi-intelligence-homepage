@@ -3,10 +3,6 @@
 .story-shell{width:100%}
 .story-pin{width:min(91%,1190px);margin:auto;text-align:center}
 .story-head{display:grid;align-items:center;justify-items:center;width:100%}
-.wordmark{width:146px;aspect-ratio:1450/506;position:relative;overflow:hidden;margin:0 auto 13px}
-.wordmark img{display:block;width:100%;height:auto}
-.college .wordmark{width:162px;aspect-ratio:3.73}
-.college .wordmark img{width:113%;position:absolute;top:-54%;left:-6.45%}
 .inner .opener h1{max-width:none;font-size:clamp(2.3rem,min(4.6vw,7.2svh),4.2rem);line-height:1.055;letter-spacing:-.06em}
 .story-head p{font-size:clamp(1rem,1.33vw,1.2rem);line-height:1.46;max-width:760px;margin:14px auto 0;color:var(--body);text-wrap:balance}
 .opener p{max-width:680px}
@@ -96,7 +92,6 @@
 .ready .under{gap:5px}
 .ready .switch,.launch-actions{margin-top:13px}
 .story-head p{margin-top:9px;font-size:1rem}
-.wordmark,.college .wordmark{width:124px;margin-bottom:9px}
 .room-heading{margin-bottom:10px}
 }
 @media(max-width:890px){
@@ -251,14 +246,14 @@
 .ready:not(.indoors) .pan{width:min(93vw,105svh)}
 .ready.indoors .pan{width:min(95vw,750px);min-height:180px}
 }
-.product-name{font-size:clamp(14px,1.45vw,21px);font-weight:700;letter-spacing:-.045em;white-space:nowrap}
 .story-shell:not(.indoors) .pan{aspect-ratio:3;max-height:none;height:auto}
 .story-shell .base-view[hidden]{display:none}
 .doors .zone{top:34.39%;left:11.37%;width:25.6%;height:23.76%;border-radius:2px}
 .doors .zone:nth-child(2),.doors .zone:nth-child(3){left:62.85%;width:25.78%}
 .doors .zone:nth-child(n+3){top:61.05%;height:23.9%}
-.preview .overview-logo{width:min(210px,75%);margin-bottom:24px}
-.preview .overview-logo img{display:block;width:100%;height:auto}
-.preview .overview-logo.campus{overflow:hidden;aspect-ratio:3.5}
-.preview .overview-logo.campus img{width:112%;max-width:none;transform:translate(-6%,-24%)}
 .preview .zoom-screen img{height:auto}
+.nav-bar .product-logo{display:block;justify-self:start;width:min(134px,36vw);overflow:hidden}
+.nav-bar .product-logo img{display:block;width:100%;height:auto}
+.nav-bar .product-logo.campus{width:min(154px,38vw);aspect-ratio:3.5}
+.nav-bar .product-logo.campus img{width:112%;max-width:none;transform:translate(-5.9%,-24%)}
+@media(max-width:600px){.nav-bar .product-logo{max-width:110px}.nav-bar .product-logo.campus{max-width:125px}}
