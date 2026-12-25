@@ -196,3 +196,9 @@ body:has(.ipad.expanded):before{content:"";position:fixed;inset:0;background:#12
 .chatpane .bubble.inflight{position:absolute;pointer-events:none;z-index:5;max-width:none}
 .chatpane .bubble.inflight:before,.chatpane .bubble.inflight:after{z-index:-1}
 .ipad button{scroll-margin-block:82px 12px}
+
+.ipad .bubble.user{--paint:#ab4204;background:linear-gradient(#ba4905,var(--paint));text-shadow:none}
+.ipad .chatEntry:focus-within,.ipad .topicSearch:focus-within{box-shadow:0 0 0 2px #bc500c}
+.ipad .starters button{min-height:36px;line-height:1.3}
+.ipad .messages,.ipad .inboxRows{scroll-padding-block:14px}
+@media(pointer:coarse){.ipad .roundKey{width:40px;height:40px}.ipad .starters button{min-height:40px}}

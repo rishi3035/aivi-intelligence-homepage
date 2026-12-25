@@ -49,7 +49,7 @@
 .duo,.inner .legal{grid-template-columns:minmax(0,1fr);gap:38px}
 .legal aside{position:static}
 .people{grid-template-columns:1fr 1fr}
-.inner .wrap:not(#faqs){padding-block:54px}
+.inner :where(.wrap:not(#faqs,.intro,.people,.reach,.partnerships,.legalHead)){padding-block:54px}
 .inner .intro{padding-bottom:0!important}
 .inner .panorama{margin-top:25px}
 .inner .visual img{max-width:570px;margin:auto}
@@ -121,3 +121,63 @@
 .legal aside{align-self:start}
 #quick-answers article a{display:inline-block;margin-bottom:8px}
 @media(max-width:890px){.values{grid-template-columns:minmax(0,1fr);gap:36px}}
+
+/* Page-specific typography, reading widths and responsive spacing */
+.inner :is(.intro,.legalHead,.reach-copy) h1{text-wrap:balance;letter-spacing:-.055em;line-height:1.08}
+.inner .journey .kicker{color:var(--tone)}
+.inner .journey .split-story article:first-child .kicker{color:var(--body)}
+.inner .partnerships .kicker{color:#ffb27e}
+.inner .split-story article{min-width:0}
+.inner :is(.split-story,.about-copy,.company-people) p{line-height:1.68}
+.inner .values article,.inner .locations>div{padding-inline-start:22px;border-inline-start:2px solid #ec9861}
+.inner .people{display:flex;flex-wrap:wrap;justify-content:center}
+.inner .people .person{flex:0 0 31.3%;min-width:0}
+.inner .people .person img{box-shadow:var(--lift)}
+.inner .people .person p:first-of-type{color:var(--orange)}
+.inner .legal aside{background:var(--surface);padding:24px 28px;border-radius:18px;max-width:370px}
+.inner .legal aside a{margin-top:0;padding:10px 0;line-height:1.4}
+.inner .legal aside a+a{border-top:1px solid var(--hair)}
+.inner .legal .entry p{line-height:1.75;overflow-wrap:anywhere}
+.inner .legal .entry:target h2{color:var(--orange)}
+.inner #quick-answers article{padding-top:26px;border-top:1px solid var(--hair)}
+.inner #quick-answers article h3{font-size:1.22rem;line-height:1.35;letter-spacing:-.03em}
+.inner #quick-answers article a{text-underline-offset:4px;font-size:.95rem}
+.inner .faq-library summary{padding:15px 12px;border-radius:12px}
+.inner .faq-library summary:hover{background:var(--surface)}
+.inner .career-office+.feature .workflow-grid{counter-reset:milestone}
+.inner .career-office+.feature article:before{counter-increment:milestone;content:counter(milestone,decimal-leading-zero);display:block;color:var(--orange);font-weight:700;font-size:.88rem;margin-bottom:16px;font-variant-numeric:tabular-nums}
+.inner .jobs .job-content li{line-height:1.55;margin-bottom:7px}
+.inner .jobs .job-content dd{overflow-wrap:anywhere}
+.inner .jobs .job-list button{padding-block:13px;gap:4px}
+.inner .jobs .job-list button:focus-visible{outline-offset:-3px}
+.inner .journey .workflow-grid article{background:linear-gradient(145deg,#fff,#f6f8fb);border-radius:18px}
+.inner .journey .workflow-grid article:before{content:"";display:block;width:28px;height:3px;background:var(--tone);border-radius:4px;margin-bottom:20px}
+.inner .journey :is(.workflow-grid,.lifecycle) h3{font-size:clamp(1.14rem,1.55vw,1.36rem);line-height:1.26;letter-spacing:-.033em}
+.inner .journey .lifecycle li:before{background:color-mix(in srgb,var(--tone) 9%,white)}
+.inner .product-tour figure{border:1px solid #ffffff17;box-shadow:0 20px 40px -20px #111c374a}
+.inner .college .product-tour figure{background:radial-gradient(ellipse at bottom left,#393043,transparent 78%),#13151d}
+.inner .college .product-tour meter::-webkit-meter-optimum-value{background:#ffa366}
+.inner .product-tour meter::-moz-meter-bar{background:#8fa9ff}
+.inner .product-tour dd{white-space:nowrap}
+.inner .figures strong{font-size:clamp(1.8rem,2.72vw,2.6rem);color:var(--tone);font-variant-numeric:tabular-nums}
+.inner .journey .practice blockquote{margin-inline:0;text-wrap:pretty}
+@media(min-width:821px){.inner .duo.legal{grid-template-columns:minmax(230px,1fr) minmax(0,2fr);gap:7%}}
+@media(max-width:820px){
+ .inner .people .person{flex-basis:48.4%}
+ .inner .legal aside{max-width:none}
+ .inner .intro{padding-top:48px}
+ .inner .intro+.wrap{margin-top:36px}
+ .inner .journey .product-tour article{gap:22px}
+}
+@media(max-width:560px){
+ .inner .people .person{flex-basis:100%}
+ .inner .intro .button{display:flex;justify-content:center;width:min(100%,300px);margin-inline:auto}
+ .inner .intro .button.contact{margin:12px auto 0}
+ .inner .partnerships{margin-block:40px}
+ .inner .partnerships .button{display:flex;margin:10px auto;justify-content:center;max-width:260px}
+ .inner .product-tour dl div{flex-wrap:wrap;row-gap:8px}
+ .inner .product-tour dd:has(meter){width:100%;display:flex}
+ .inner .product-tour dd meter{display:block;flex:1;height:12px}
+ .inner .product-tour figcaption{flex-wrap:wrap}
+ .inner .journey .figures>div+div{border-top:1px solid var(--hair);padding-top:24px}
+}

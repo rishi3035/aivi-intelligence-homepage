@@ -243,3 +243,39 @@ footer{border-top:0}
  #built-with li:last-child{grid-column:3;transform:translateX(-50%)}
  #built-with li:nth-child(4){transform:translateX(50%)}
 }
+
+/* Shared editorial rhythm and interaction states */
+:root{--hair:#e4e5e8;--body:#51535a;--surface:#f7f8fa;--lift:0 12px 32px -18px #19264233}
+body .mast.stuck{box-shadow:0 1px 0 #14192212,0 7px 24px #14192206}
+body .mast.stuck,.mast.stuck .nav-bar{background:rgba(255,255,255,.96)}
+body #links{border:1px solid var(--hair);box-shadow:0 14px 40px -12px #14203729}
+body :is(.product,footer){width:min(89%,1190px)}
+body :is(.wrap,.product,.closing) :is(h2,h3){text-wrap:balance}
+body .product h2,.wrap>h2,.closing h2{letter-spacing:-.052em}
+body .partners h2{letter-spacing:-.015em;color:var(--body)}
+#built-with li{gap:12px}
+body .features .icon{width:25px;height:25px}
+body .principles article{background:linear-gradient(160deg,#fafbfc,#f4f5f7);border:1px solid #eceef1}
+body .voices figure{margin:0;background:linear-gradient(155deg,#fff 42%,#f8f9fb);box-shadow:var(--lift)}
+.voices figcaption{border-top:1px solid var(--hair);padding-top:18px}
+body .closing h2{padding-inline:5%}
+body .directory a,body .policies a{line-height:1.55;text-underline-offset:4px}
+body .directory a:hover,body .policies a:hover{text-decoration:underline}
+body .directory address{line-height:1.55}
+body .channels a,body .directory>*{min-width:0;overflow-wrap:anywhere}
+body #enquiry .button{margin-top:0}
+body #contact-team #enquiry,body .inner #enquiry{box-shadow:0 16px 52px -22px #15203329;background:#fff}
+body .form-fields :is(input,select,textarea):focus{outline:2px solid #b94e08;outline-offset:2px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .button,.principles article,.inline,.directory a,#built-with img{transition:box-shadow .22s,transform .22s,color .2s,background-color .2s}
+ .button:hover,.principles article:hover{box-shadow:var(--lift);transform:translateY(-2px)}
+ #built-with li:hover img{transform:translateY(-3px)}
+}
+@media(max-width:600px){
+ body .wrap>h2:not(#partners-title),body .product h2,body .closing h2{font-size:clamp(1.85rem,8.1vw,2.3rem);line-height:1.12}
+ body .closing p{padding-inline:6%}
+ body .directory a{padding-block:8px}
+ body .channels div{flex-wrap:wrap}
+ body #built-with li{gap:8px}
+}
+@media(prefers-reduced-motion:reduce){html:root{scroll-behavior:auto}.principles article:hover .object{transition:none}}
