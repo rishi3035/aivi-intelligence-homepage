@@ -37,7 +37,8 @@ function measure(){
  const bw=min(small?W*1.26:W<980?W*.98:W*.945,2172,available*(short?2.8:2.91));
  const bh=bw/3;
  const offset=max(3,(H-textHeight-gap-bh)*(short?.54:small?.47:.60));
- copy.style.top=px(offset);
+ const copyShift=min(small?28:40,gap*.65);
+ copy.style.top=px(offset+copyShift);
  home={x:(W-bw)/2,y:offset+textHeight+gap,w:bw,h:bh};
  rect(zones,home.x,home.y,bw,bh);
  // Keep the headline, room, captions and controls in separate bands. The
