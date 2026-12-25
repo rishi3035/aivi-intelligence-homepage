@@ -6,7 +6,9 @@ function theatre(canvas,house,rooms,college){
  const {min,max,abs,sin,cos,PI}=Math
  const clamp=v=>min(1,max(0,v)),mix=(a,b,u)=>a+(b-a)*u
  const cast=college?[[9,3],[4,5],[1,5],[5,0]]:[[9,3],[0,4],[3,13],[4,9]]
- const points=college?[[548,370],[1460,370],[1460,609],[548,609]]:[[560,345],[1450,345],[1450,595],[560,595]]
+ const facade=architecture(house,false)
+ const bays=[[247,249,556,172],[1365,249,560,172],[1365,442,560,173],[247,442,556,173]]
+ const points=bays.map(([x,y,w,h])=>[x+w/2,y+h/2])
  let t=0,roomId=-1
  function walk(id,from,to,base,s,offset,speed){
    const d=abs(to-from),p=(t*speed+offset)%d
@@ -19,19 +21,23 @@ function theatre(canvas,house,rooms,college){
    human({x,y,id,size,facing:dir,pose:action,time:t,say:speaking,seated:seat,gesture:speaking?.7+.3*sin(t*3):0,point:.66})
  }
  function exterior(){
-   c.drawImage(house,0,0,2022,778)
-   const upper=college?456:438, lower=college?718:708
-   // Corridors are independent of the walkway at the front.
-   walk(college?3:2,238,825,upper,.365,134,64)
-   walk(college?16:13,1782,1182,upper,.36,114,71)
-   walk(college?5:1,1155,1790,lower,.385,260,70)
-   walk(college?9:4,824,219,lower,.37,262,69)
-   const left=sin(t*1.44)>0
-   still(college?2:6,952,727,1,.422,'talk',left)
-   still(college?15:9,1038,727,-1,.412,'tablet',!left)
-   walk(college?19:13,96,1948,743,.444,440,87)
-   walk(college?17:8,1940,88,752,.46,497,93)
-   if(college)walk(18,92,1946,752,.46,365,87)
+   facade.draw(c,t,false)
+   bays.forEach(([x,y,w,h],i)=>{
+     c.save()
+     c.translate(x,y)
+     c.beginPath();c.rect(0,0,w,h);c.clip()
+     inside(i,false,w,h,t+i*1.7)
+     const shade=c.createLinearGradient(0,0,0,h)
+     shade.addColorStop(0,'#301b0c66');shade.addColorStop(.14,'#301b0c00')
+     shade.addColorStop(.94,'#301b0c00');shade.addColorStop(1,'#301b0c50')
+     c.fillStyle=shade;c.fillRect(0,0,w,h)
+     c.restore()
+   })
+   still(college?2:6,1030,643,1,.37,'talk',sin(t*1.44)>0)
+   still(college?15:9,1107,643,-1,.37,'tablet',sin(t*1.44)<=0)
+   walk(college?19:13,96,2070,666,.42,440,87)
+   walk(college?17:8,2070,88,675,.44,497,93)
+   if(college)walk(18,92,2060,680,.44,365,87)
  }
  function table(x,right,top,base){
    const length=right-x;
@@ -92,6 +98,7 @@ function theatre(canvas,house,rooms,college){
    box(x-7,y-15,14,12,2,gradient(x-7,0,x+7,0,'#a79a87','#fff9ec','#cec3ae'))
  }
  function inside(i,solved,w,h,age){
+   roomId=i
    const sx=i===1||i===2?839:3,sy=i>=2?473:3
    const ratio=w/h, W=max(705,min(1410,450*ratio)),H=W/ratio
    const y=H*.91
@@ -150,9 +157,9 @@ function theatre(canvas,house,rooms,college){
    c.save()
    if(zoom<1){
      const point=points[max(0,room)],mag=1+zoom*2.25
-     const scale=min(w/2022,h/778)*mag
+     const scale=min(w/2172,h/724)*mag
      c.translate(w/2,h/2);c.scale(scale,scale)
-     c.translate(-mix(1011,point[0],zoom),-mix(389,point[1],zoom))
+     c.translate(-mix(1086,point[0],zoom),-mix(362,point[1],zoom))
      exterior()
    }
    c.restore()

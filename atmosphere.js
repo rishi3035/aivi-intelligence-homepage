@@ -1,6 +1,6 @@
 /* A cached architectural lighting pass and a moving, pole-anchored flag.
    Both canvases share the same world coordinates as the cutaway. */
-function architecture(image) {
+function architecture(image, branded=true) {
   const W=2172,H=724, {sin,cos,min,max,PI}=Math;
   let evening;
   function light(c,x,y,rx,ry,rgb,power){
@@ -21,8 +21,15 @@ function architecture(image) {
     const stone=c.createLinearGradient(0,152,0,222);
     stone.addColorStop(0,"#d5c4b6");stone.addColorStop(.55,"#e8d8cb");stone.addColorStop(1,"#dac8b8");
     c.fillStyle=stone;c.fillRect(930,153,306,69);
+    if(branded){
     c.save();c.shadowColor="#52331888";c.shadowBlur=6;c.shadowOffsetY=4;
     c.filter="url(#day-logo)";c.drawImage(logo,0,0,1313,444,1004,159,158,54);c.restore();
+    }else{
+      // Continue the stone courses across the unlettered parapet.
+      c.drawImage(surface,943,153,19,69,930,153,306,69)
+      c.fillStyle='#79583b23'
+      for(const x of [1002,1083,1164])c.fillRect(x,153,1,69)
+    }
     if(!night) return surface;
     const pixels=c.getImageData(0,0,W,H), data=pixels.data;
     // Outside the masonry, expose the page's night sky between the railings and leaves.
