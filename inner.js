@@ -23,7 +23,7 @@ const form=document.querySelector('#enquiry')
 if(form){
  const field=form.elements.category, params=new URLSearchParams(location.search)
  const value=params.get('topic')||params.get('category')
- const choice=value==='Campus OS'?'AIVI Campus OS':value==='Careers'?'Internships':value
+ const choice=value==='Campus OS'?'AIVI Campus OS':value
  if([...field.options].some(o=>o.value===choice))field.value=choice
  const box=form.elements.Message,copy=document.querySelector('#fallback button')
  function suggest(){

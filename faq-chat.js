@@ -1,8 +1,8 @@
 (()=>{
 'use strict'
 const $=s=>document.querySelector(s), reduced=matchMedia('(prefers-reduced-motion: reduce)')
-const contact='../contact/index.html',team='https://aiviintelligence.com/team/'
-const support='mailto:support@aiviintelligence.com', web='../products/hack-my-website/index.html',college='../products/aivi-campus/index.html'
+const contact='../contact/',team='/team/'
+const support='mailto:support@aiviintelligence.com', web='../products/hack-my-website/',college='../products/aivi-campus/'
 let topic=""
 function answer(raw){
  const s=raw.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9\u0900-\u097f]+/g,' ').trim()
@@ -10,11 +10,11 @@ function answer(raw){
  const campus=has(/campus|college|student|university|school|placement|interview|resume|cohort|educat|higher ed|naac|nirf|tpo|hindi|english/)
  const security=has(/hack|website|site security|cyber|web agency|agencies|agency|domain|hmw|audit|launch trust|security review/)
  if(campus!==security)topic=campus?'campus':'web'
- if(has(/privacy|personal data|store.*data|data.*(stor|handl|safe|secure|retention|protect)|confidential|gdpr|how is my data/))return ['Our privacy policy explains how AIVI collects and uses information. For questions about storage, access or retention, email support@aiviintelligence.com.','Privacy policy','../privacy/index.html']
+ if(has(/privacy|personal data|store.*data|data.*(stor|handl|safe|secure|retention|protect)|confidential|gdpr|how is my data/))return ['Our privacy policy explains how AIVI collects and uses information. For questions about storage, access or retention, email support@aiviintelligence.com.','Privacy policy','../privacy/']
  if(has(/contact|support team|customer support|^support$|person\b|human|phone|call me|help desk|email|sales team|talk to|speak to/))return ['You can reach our team at support@aiviintelligence.com or +91 70113 30427. This chat gives automated answers and doesn’t forward messages.','Contact AIVI',contact]
  if(has(/partner|collaborat/))return ['Tell us about your organisation, who you work with and what you’d like to build together.','Email our team',support]
- if(has(/headquarter|where.*(based|office|located|from|aivi)|location|gorakhpur|delhi|address/))return ['AIVI started in Gorakhpur, Uttar Pradesh. Our headquarters are there and our operations team works from New Delhi.','See our story','../about/index.html']
- if(has(/hiring|vacanc|internship|work (at|for|with) aivi|career|jobs? at aivi/))return ['Visit our careers page to explore opportunities at AIVI.','Careers','../careers/index.html']
+ if(has(/headquarter|where.*(based|office|located|from|aivi)|location|gorakhpur|delhi|address/))return ['AIVI started in Gorakhpur, Uttar Pradesh. Our headquarters are there and our operations team works from New Delhi.','See our story','../about/']
+ if(has(/hiring|vacanc|internship|work (at|for|with) aivi|career|jobs? at aivi/))return ['Visit our careers page to explore opportunities at AIVI.','Careers','../careers/']
  if(has(/pricing|prices?|cost|charge|fees?|paid|plan|subscription|free|kitna|how much|discount/)){
    if(topic==='campus')return ['Campus OS pricing depends on your college’s requirements. Share your student count and placement calendar with our team for a quote.','Ask about Campus OS',contact]
    return ['Hack My Website starts at ₹1,999 per month.'+(topic==='web'?' Contact us for current plan details.':' For Campus OS, ask our team for a college quote.'),'Ask about pricing',contact]
@@ -22,7 +22,7 @@ function answer(raw){
  if(has(/hindi|english|languages?|हिंदी|हिन्दी|अंग्रेजी/)){topic='campus';return ['Yes. Campus OS offers voice mock interviews in Hindi and English, with feedback after practice.','Explore Campus OS',college]}
  if(has(/demo|book|trial|pilot|\btry\b|sign up|register|start using|get started|onboard/)){
    if(topic==='campus')return ['Your placement team can request a Campus OS pilot. Include your cohort size, placement calendar and what you’d like to try first.','Request a pilot',contact]
-   if(topic==='web')return ['Visit Hack My Website to get started. Use a website you own or have permission to review.','Visit Hack My Website','../products/hack-my-website/index.html']
+   if(topic==='web')return ['Visit Hack My Website to get started. Use a website you own or have permission to review.','Visit Hack My Website','../products/hack-my-website/']
    return ['Tell our team which product you’d like to see and what you want to achieve. They can arrange a walkthrough.','Request a demo',contact]
  }
  if(has(/naac|nirf|accredit/))return ['Campus OS helps placement teams organise placement records and export evidence for NAAC and NIRF reporting.','Campus OS',college]

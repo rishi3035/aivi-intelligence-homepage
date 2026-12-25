@@ -257,3 +257,8 @@
 .doors .zone{top:34.39%;left:11.37%;width:25.6%;height:23.76%;border-radius:2px}
 .doors .zone:nth-child(2),.doors .zone:nth-child(3){left:62.85%;width:25.78%}
 .doors .zone:nth-child(n+3){top:61.05%;height:23.9%}
+.preview .overview-logo{width:min(210px,75%);margin-bottom:24px}
+.preview .overview-logo img{display:block;width:100%;height:auto}
+.preview .overview-logo.campus{overflow:hidden;aspect-ratio:3.5}
+.preview .overview-logo.campus img{width:112%;max-width:none;transform:translate(-6%,-24%)}
+.preview .zoom-screen img{height:auto}
