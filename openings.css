@@ -42,3 +42,36 @@
 .career-office :is(canvas,img){display:block;width:100%;height:auto}
 .career-office .extra-pause{right:0;bottom:0;background:var(--tint);color:var(--ink)}
 @media(max-width:600px){.career-office{width:100%;padding-bottom:36px}.career-office .extra-pause{right:5%}}
+.career-office+.feature{margin-top:clamp(32px,5vw,72px);padding-block:clamp(56px,6vw,90px)}
+.career-office+.feature h2{font-size:clamp(2rem,3.1vw,2.95rem);letter-spacing:-.05em}
+.workflow-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4%;margin-top:42px}
+.workflow-grid article{border-top:1px solid #d9d9dc;padding-top:24px}
+.workflow-grid h3{font-size:1.24rem;letter-spacing:-.035em;line-height:1.3}
+.workflow-grid article p{font-size:1rem;line-height:1.65;margin-top:12px}
+.jobs .glass{display:grid;grid-template-columns:34% minmax(0,1fr);grid-template-rows:64px minmax(0,1fr)}
+.job-toolbar{grid-column:1/-1;display:flex;align-items:center;gap:22px;padding:0 24px;border-bottom:1px solid var(--hair);font-size:.92rem;font-weight:600}
+.job-toolbar a:first-child{margin-right:auto}
+.job-toolbar img{display:block;width:72px}
+.job-toolbar a:hover{color:var(--job-blue)}
+.job-toolbar a:last-child{border:1px solid #cfd5dc;border-radius:24px;padding:8px 14px}
+.jobs aside{grid-column:1;grid-row:2;min-height:0}
+.job-content,.job-apply{position:relative;grid-column:2;grid-row:2}
+.employer{display:flex;gap:12px;align-items:center;font-weight:bold}
+.employer img{width:48px}
+.job-content h3{margin:20px 0 10px}
+.job-place{color:#545c66}
+.job-content article>.apply-now{margin-bottom:6px}
+.job-content article h4:first-of-type{border-top:1px solid var(--hair);padding-top:24px;font-size:1.3rem}
+.job-content dl{display:grid;grid-template-columns:auto 1fr;gap:10px 20px;font-size:.98rem;margin:17px 0 28px}
+.job-content dt{font-weight:bold}
+.job-content dd{margin:0;color:#40464c}
+@media(max-width:890px){.workflow-grid{grid-template-columns:1fr;gap:24px;margin-top:28px}}
+@media(max-width:760px){
+ .jobs .glass{grid-template-columns:minmax(0,1fr);grid-template-rows:54px minmax(0,1fr)}
+ .job-content,.job-apply{grid-column:1}
+ .job-toolbar{gap:12px;font-size:.84rem;padding:0 12px}
+ .job-toolbar img{width:50px}
+ .job-toolbar a:last-child{padding:7px 9px}
+ .job-content dl{grid-template-columns:1fr;gap:4px}
+ .job-content dd{margin-bottom:10px}
+}

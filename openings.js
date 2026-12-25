@@ -3,8 +3,10 @@
  const roles=[...detail.querySelectorAll('article')],buttons=[...board.querySelectorAll('.job-list button')]
  const overlay=board.querySelector('.job-apply'),form=overlay.querySelector('form')
  const mobile=matchMedia('(max-width:760px)')
+ const answers=new Map()
  let active=0
  function pick(index){
+   if(!overlay.hidden)close()
    active=index
    buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===index))
    roles.forEach((r,i)=>r.hidden=i!==index)
@@ -19,13 +21,14 @@
  }
  function close(){
    overlay.hidden=true
-   board.querySelector('aside').inert=detail.inert=false
+   detail.inert=false
    roles[active].querySelector('button').focus({preventScroll:true})
  }
  roles.forEach((role,i)=>role.querySelector('button').onclick=()=>{
    form.querySelector('[data-edit]')?.click()
    if(form.dataset.job!==String(i)){
-     form.elements.Answer.value=''
+     answers.set(form.dataset.job,form.elements.Answer.value)
+     form.elements.Answer.value=answers.get(String(i))||''
      form.dataset.job=String(i)
    }
    form.elements.Role.value=form.querySelector('.chosen-role').textContent=role.querySelector('h3').textContent
@@ -35,7 +38,7 @@
    if(!question){question=document.createElement('input');question.type='hidden';question.name='Question';form.elements.Answer.before(question)}
    question.value=prompt
    overlay.hidden=false
-   board.querySelector('aside').inert=detail.inert=true
+   detail.inert=true
    form.querySelector('h3').focus({preventScroll:true});overlay.scrollTop=0
  })
  board.querySelector('.cancel-apply').onclick=close
