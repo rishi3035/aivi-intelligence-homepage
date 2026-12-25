@@ -190,7 +190,8 @@
 #preview h2{font-size:clamp(1.65rem,2.6vw,2.65rem);letter-spacing:-.05em}
 #preview p{margin-top:18px}
 .inner .product-tour .capture{position:relative;overflow:hidden;border-radius:clamp(10px,1.3vw,17px);background:#09090b;box-shadow:0 16px 36px -18px #0d18345c,0 0 0 1px #080e201c;width:100%}
-.capture img{display:block;position:absolute;max-width:none;height:auto}
+.product-tour .capture img{display:block;width:100%;height:auto}
+.inner .product-tour a.capture{display:block;cursor:zoom-in;background:white;border:1px solid #d9e0ea;box-shadow:0 12px 36px -16px #10275242}
 @media(min-width:851px){
  .inner .product-tour article{grid-template-columns:1fr 1.4fr;gap:6%}
  .inner .product-tour article:nth-of-type(odd){grid-template-columns:1.4fr 1fr}
@@ -219,10 +220,6 @@
 .career-office+.feature .workflow-grid article{background:#ffffffed;border:1px solid #ede4dd;border-radius:18px;padding:26px;box-shadow:var(--lift)}
 .inner .team-heading{padding-bottom:0}
 .inner .team-heading+.people{padding-top:38px}
-.inner .join-team{background:radial-gradient(ellipse at 96% 120%,#3d5474,transparent 60%),#121a28;display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;border:0;color:white;padding:clamp(28px,5vw,66px);border-radius:26px;margin-bottom:var(--pad)}
-.inner .join-team .kicker{color:#ffb27e}
-.inner .join-team p{max-width:55ch;color:#d7deea}
-.inner .join-team .button{margin:0;background:#fff;color:#181b20}
 .inner .legal aside{max-height:calc(100svh - var(--sticky) - 80px);overflow:auto}
 @media(max-width:820px){.inner .legal aside{max-height:none}}
 /* FAQ index */
@@ -238,3 +235,16 @@
 #quick-answers summary:after{content:"+";font-size:1.45rem;color:var(--orange)}
 #quick-answers details[open] summary:after{content:"−"}
 #quick-answers details a{display:inline-block;margin:14px 0 24px;color:var(--orange);font-weight:bold}
+.inner :is(.college-partners,.join-team){background:white;box-shadow:0 0 0 100vmax white;clip-path:inset(0 -100vmax);display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:start}
+:is(.college-partners,.join-team) h2{letter-spacing:-.05em}
+.partner-options article{display:flex;gap:18px}
+.partner-options article+article{margin-top:24px;border-top:1px solid var(--hair);padding-top:24px}
+.partner-options .icon{color:var(--orange);margin-top:2px;width:23px;height:23px}
+.partner-options h3{font-size:1.25rem;letter-spacing:-.035em}
+.partner-options p{margin-top:8px}
+.partner-links{display:flex;flex-wrap:wrap;gap:16px 26px;margin-top:26px}
+:is(.partner-links,.join-team) a{font-weight:bold;text-decoration:underline;text-underline-offset:5px}
+:is(.partner-links,.join-team) a:hover{color:var(--orange)}
+@media(max-width:820px){.inner :is(.college-partners,.join-team){grid-template-columns:1fr;gap:36px}}
+
+.join-team a{display:inline-block;margin-top:24px}

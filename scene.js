@@ -193,8 +193,6 @@ function go(dest,push=true){
  if(screen){
    const d=departments[screen-1];
    caption.innerHTML=dialogue(d);
-   heading.querySelector('.eyebrow span').textContent=d.name;
-   heading.querySelector('use').setAttribute('href','#'+d.icon);
    heading.querySelector('h2').textContent=d.title;
    $('#next').setAttribute('aria-label',screen===4?'Continue to AIVI overview':'Next room');$('#next').classList.toggle('restart',screen===4);
  }

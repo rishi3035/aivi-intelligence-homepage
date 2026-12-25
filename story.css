@@ -318,3 +318,15 @@
 .journey .workflow-grid p{font-size:1rem;line-height:1.6}
 @media(max-width:850px){.product-tour article{grid-template-columns:1fr;gap:22px}.product-tour article:nth-of-type(odd) figure{order:0}}
 @media(max-width:440px){.product-tour meter{display:none}}
+
+/* Lower the exterior hero without moving the indoor scroll scenes. */
+.story-shell.ready:not(.indoors) .story-pin{
+  padding-top:calc(12px + clamp(34px,10svh,108px));
+}
+.inner .story-shell .opener p{max-width:68ch;text-wrap:balance}
+@media(max-height:780px),(max-width:890px){
+  .story-shell.ready:not(.indoors) .story-pin{padding-top:calc(12px + 6svh)}
+}
+@media(max-height:620px){
+  .story-shell.ready:not(.indoors) .story-pin{padding-top:24px}
+}
