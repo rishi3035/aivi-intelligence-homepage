@@ -15,7 +15,7 @@
    }
    if(file)file.onchange=()=>{
      const f=file.files[0]
-     file.setCustomValidity(!f?'':!/[.]pdf$/i.test(f.name)||f.type&&f.type!=='application/pdf'?'Choose a PDF résumé.':!f.size||f.size>5242880?'Choose a non-empty PDF up to 5 MB.':'')
+     file.setCustomValidity(!f?'':!/[.]pdf$/i.test(f.name)||f.type&&f.type!=='application/pdf'?'Choose a PDF resume.':!f.size||f.size>5242880?'Choose a non-empty PDF up to 5 MB.':'')
      file.reportValidity()
    }
    if(endpoint)fields.querySelector('.fine').firstChild.textContent='Your details will be sent to support@aiviintelligence.com. '
