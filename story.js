@@ -15,7 +15,20 @@ let speech=-1
 shell.classList.add('loading')
 const rooms=new Image()
 rooms.src='/assets/'+root.dataset.kind+'-rooms.webp'
+const storyHead=$('.story-head')
+function sizeExterior(){
+ if(room>=0||!shell.classList.contains('ready'))return
+ const w=pin.clientWidth,h=pin.clientHeight,small=w<=630
+ const free=h-storyHead.offsetHeight
+ const gap=small?limit(h*.115,96):max(15,min(h*.05,56))
+ const width=min(w*(small?1.26:w<980?.98:.945),2172,max(115,free-gap-(small?60:18))*(h<510?2.8:2.91))
+ const top=max(0,min(h*.10,free-gap-width/3-6))
+ pin.style.setProperty('--office-width',width+'px')
+ pin.style.setProperty('--office-gap',gap+'px')
+ pin.style.setProperty('--office-top',top+'px')
+}
 function fit(){
+ sizeExterior()
  const d=min(2,window.devicePixelRatio||1)
  const w=round(pan.clientWidth*d),h=round(pan.clientHeight*d)
  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;request()}
@@ -173,7 +186,8 @@ function init(){
  if(short.matches)select(0);else scroll()
  motion()
  bindGestures()
- new ResizeObserver(fit).observe(pan)
+ const sizing=new ResizeObserver(fit)
+ for(const el of [pin,storyHead,pan])sizing.observe(el)
  new IntersectionObserver(entries=>{
    onstage=entries[0].isIntersecting
    if(onstage){last=0;request()}

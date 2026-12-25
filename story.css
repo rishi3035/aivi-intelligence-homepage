@@ -319,14 +319,21 @@
 @media(max-width:850px){.product-tour article{grid-template-columns:1fr;gap:22px}.product-tour article:nth-of-type(odd) figure{order:0}}
 @media(max-width:440px){.product-tour meter{display:none}}
 
-/* Lower the exterior hero without moving the indoor scroll scenes. */
+/* Match the homepage facade and keep the controls out of its sizing calculation. */
 .story-shell.ready:not(.indoors) .story-pin{
-  padding-top:calc(12px + clamp(34px,10svh,108px));
+  gap:var(--office-gap,24px);
+  padding:var(--office-top,24px) 0 0;
 }
 .inner .story-shell .opener p{max-width:68ch;text-wrap:balance}
-@media(max-height:780px),(max-width:890px){
-  .story-shell.ready:not(.indoors) .story-pin{padding-top:calc(12px + 6svh)}
+.story-shell.ready:not(.indoors) .pan{
+  width:var(--office-width,94.5vw);
+  margin-top:0;
+  aspect-ratio:3;
 }
-@media(max-height:620px){
-  .story-shell.ready:not(.indoors) .story-pin{padding-top:24px}
+.story-shell.ready:not(.indoors) .under{
+  position:absolute;
+  bottom:12px;
+  width:98%;
+  pointer-events:none;
 }
+.story-shell.ready:not(.indoors) .pause{pointer-events:auto}
