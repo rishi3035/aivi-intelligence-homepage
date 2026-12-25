@@ -36,8 +36,51 @@ function scroll(){
  const stride=(shell.offsetHeight-pin.offsetHeight)/8.45
  if(stride>0)select(limit(floor(distance/stride+.58),8))
 }
+// Keep the scrollbar and deep links native, but resolve a wheel burst to a single stop.
+function bindGestures(){
+ let total=0,lastWheel=-Infinity,accepted=-Infinity,touch=null
+ function pinned(){
+   const top=parseFloat(getComputedStyle(pin).top)
+   return !short.matches && !reduced.matches && onstage && Math.abs(pin.getBoundingClientRect().top-top)<2
+ }
+ function advance(direction){
+   if(transition)return
+   jump(step+direction)
+ }
+ window.addEventListener('wheel',event=>{
+   if(event.ctrlKey||event.metaKey||event.defaultPrevented||!event.cancelable||
+      Math.abs(event.deltaY)<=Math.abs(event.deltaX)||!pinned())return
+   const now=performance.now(),gap=now-lastWheel
+   lastWheel=now
+   if(!step&&event.deltaY<0)return
+   event.preventDefault()
+   if(transition||now-accepted<780||(gap<90&&now-accepted<1320))return
+   if(gap>240||total*event.deltaY<0)total=0
+   total+=event.deltaY*(event.deltaMode===1?22:event.deltaMode===2?400:1)
+   if(Math.abs(total)<24)return
+   accepted=now
+   advance(Math.sign(total))
+   total=0
+ },{passive:false})
+ pin.addEventListener('touchstart',e=>{
+   touch=e.touches.length===1&&pinned()?e.touches[0]:null
+ },{passive:true})
+ pin.addEventListener('touchmove',e=>{
+   if(e.touches.length!==1||!e.cancelable){touch=null;return}
+   if(touch&&Math.abs(touch.clientY-e.touches[0].clientY)>Math.abs(touch.clientX-e.touches[0].clientX))e.preventDefault()
+ },{passive:false})
+ pin.addEventListener('touchcancel',()=>{touch=null})
+ pin.addEventListener('touchend',e=>{
+   if(!touch)return
+   const dy=touch.clientY-e.changedTouches[0].clientY,dx=touch.clientX-e.changedTouches[0].clientX
+   touch=null
+   if(Math.abs(dy)>36&&Math.abs(dy)>Math.abs(dx))advance(Math.sign(dy))
+ },{passive:true})
+}
+let panMotion
 function select(next){
  if(step===next)return
+ const before=pan.getBoundingClientRect()
  const previous=room
  step=next;room=step?floor((step-1)/2):-1;solved=step>0&&!(step%2)
  const ch=chapters[room]
@@ -60,11 +103,21 @@ function select(next){
  if(previous!==room){
    transition=paused||reduced.matches?null:{start:clock,from:previous,to:room}
    if(transition&&previous>=0&&room>=0)transition.between=true
- }else transition=null
+ }else if(transition&&transition.to!==room)transition=null
  renderRoom=room
  entered=clock
  speech=-1
  fit()
+ // Animate from the actual outgoing frame instead of snapping to the indoor layout.
+ panMotion?.cancel()
+ if(transition&&previous!==room&&before.width&&pan.clientWidth&&pan.clientHeight&&pan.animate){
+   const after=pan.getBoundingClientRect()
+   const dx=before.left+before.width/2-after.left-after.width/2
+   const dy=before.top+before.height/2-after.top-after.height/2
+   const scale=Math.min(before.width/after.width,before.height/after.height)
+   panMotion=pan.animate([{transform:`translate(${dx}px,${dy}px) scale(${scale})`},{transform:'none'}],
+     {duration:940,easing:'cubic-bezier(.42,0,.58,1)'})
+ }
  request()
 }
 function motion(){
@@ -72,21 +125,21 @@ function motion(){
  pause.title=pause.getAttribute('aria-label')
  pause.querySelector('use').setAttribute('href',paused?'#play':'#pause')
  shell.classList.toggle('paused',paused)
- if(paused)transition=null
+ if(paused){transition=null;panMotion?.cancel()}
  last=0;speech=-1;request()
 }
 function request(){if(!frame&&onstage&&painter)frame=requestAnimationFrame(tick)}
 function tick(now){
  frame=0
  if(!onstage)return
- if(last&&!paused&&now-last<32){request();return}
+ if(last&&!paused&&now-last<(transition?15:32)){request();return}
  if(last&&!paused)clock+=min(.085,(now-last)/1000)
  last=now
  let zoom=room<0?0:1
  renderRoom=room
  if(transition){
    const {start,from,to,between}=transition
-   const v=limit((clock-start)/(between?.94:.68))
+   const v=limit((clock-start)/.94)
    if(between){renderRoom=v<.5?from:to;zoom=ease(Math.abs(2*v-1))}
    else if(to<0){renderRoom=from;zoom=1-ease(v)}
    else zoom=ease(v)
@@ -119,6 +172,7 @@ function init(){
  }
  if(short.matches)select(0);else scroll()
  motion()
+ bindGestures()
  new ResizeObserver(fit).observe(pan)
  new IntersectionObserver(entries=>{
    onstage=entries[0].isIntersecting
