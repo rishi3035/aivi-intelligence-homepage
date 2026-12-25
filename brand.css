@@ -279,3 +279,25 @@ body .form-fields :is(input,select,textarea):focus{outline:2px solid #b94e08;out
  body #built-with li{gap:8px}
 }
 @media(prefers-reduced-motion:reduce){html:root{scroll-behavior:auto}.principles article:hover .object{transition:none}}
+
+/* Shared navigation, home section rhythm and contact details */
+@media(min-width:891px){
+ #nav{white-space:nowrap;gap:clamp(18px,2.1vw,36px)}
+ #nav a[aria-current=page]:after{content:"";position:absolute;inset:auto 0 6px;height:2px;background:var(--orange)}
+}
+main:not(.inner){--pad:clamp(38px,4.3vw,66px)}
+main:not(.inner)>:is(.wrap,.product){padding-block:var(--pad)}
+main:not(.inner)>.partners{padding-block:36px}
+main:not(.inner) #built-with{margin-top:28px;padding-top:26px}
+main:not(.inner) :is(.voices,.principles){margin-top:30px}
+main:not(.inner) .closing{padding-top:var(--pad)}
+#enquiry .field-label{display:flex;align-items:center;gap:8px;line-height:1.4}
+#enquiry .field-label svg{width:18px;height:18px;color:var(--orange);flex:none}
+body footer{border-top:1px solid var(--hair);background:#f7f8fa;box-shadow:0 0 0 100vmax #f7f8fa;clip-path:inset(0 -100vmax)}
+body footer .directory{padding-block:clamp(32px,4vw,56px);letter-spacing:-.015em}
+body footer .directory h2{font-size:1rem;margin-bottom:13px}
+body footer .directory a{font-size:.92rem}
+body footer .colophon{border-top:1px solid #dcdfe4;padding-block:28px}
+body footer .policies{row-gap:12px;flex-wrap:wrap}
+body footer .socials a{border:1px solid #dcdfe4;background:#fff;border-radius:50%;display:grid;place-items:center;width:36px;height:36px}
+@media(max-width:600px){body footer .directory a{font-size:.88rem}body footer .colophon{gap:22px}}

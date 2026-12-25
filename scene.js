@@ -172,12 +172,7 @@ function setPaused(value){
  if(value&&screen)elapsed=Math.floor(elapsed/beat)*beat+clamp(elapsed%beat,.4,3.8);
  dirty=true;run()
 }
-const product=$('#product'),links=$('#links');
-function drop(show){links.hidden=!show;product.setAttribute('aria-expanded',String(show))}
-product.onclick=()=>drop(links.hidden);
-document.addEventListener('focusin',e=>{if(!e.target.closest('.dropdown'))drop(false)});
 function menu(show){
- drop(false);
  nav.classList.toggle('open',show);trigger.setAttribute('aria-expanded',String(show));
  trigger.setAttribute('aria-label',show?'Close navigation':'Open navigation')
 }
@@ -239,7 +234,7 @@ tour.addEventListener('touchend',e=>{
  if(abs(dy)>36&&abs(dy)>abs(dx))move(Math.sign(dy))
 },{passive:true});
 document.addEventListener('click',e=>{
- if(!e.target.closest('.dropdown'))drop(false);
+
  const link=e.target.closest('a[href^="#"]');
  if(link&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){
    if(link.hash&&!anchors.includes(link.hash.slice(1))&&document.getElementById(link.hash.slice(1))){e.preventDefault();products(link.hash.slice(1));return}
@@ -256,7 +251,7 @@ $('#prev').onclick=()=>go(screen-1);
 window.addEventListener('keydown',e=>{
  if(e.ctrlKey||e.metaKey||e.altKey)return;
  if(e.key==='Escape'){
-   if(!links.hidden){drop(false);product.focus()}else if(transcript.open)transcript.open=false;
+   if(transcript.open)transcript.open=false;
    else if(nav.classList.contains('open'))menu(false);
    else if(scrollY===0)go(0);return
  }
