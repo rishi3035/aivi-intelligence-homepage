@@ -11,6 +11,9 @@
   <link rel="stylesheet" href="/site.css">
   <link rel="stylesheet" href="/brand.css">
 
+<link rel="stylesheet" href="/forms.css">
+<script defer src="/forms.js"></script>
+<script defer src="/resources.js"></script>
 <link rel="stylesheet" href="/inner.css"><script defer src="/inner.js"></script><!-- search --><link rel="canonical" href="https://aiviintelligence.com/contact/"><meta property="og:url" content="https://aiviintelligence.com/contact/"><meta property="og:type" content="website"><meta property="og:site_name" content="AIVI Intelligence"><meta property="og:title" content="Contact AIVI Intelligence | Demos, Pilots &amp; Support"><meta property="og:description" content="Request a Campus OS pilot or Hack My Website demo. Find support contacts, business hours and office locations in Gorakhpur and New Delhi."><meta property="og:image" content="https://aiviintelligence.com/assets/aivi-house.webp"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Contact AIVI Intelligence | Demos, Pilots &amp; Support"><meta name="twitter:description" content="Request a Campus OS pilot or Hack My Website demo. Find support contacts, business hours and office locations in Gorakhpur and New Delhi."><meta name="twitter:image" content="https://aiviintelligence.com/assets/aivi-house.webp"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://aiviintelligence.com/#org", "name": "AIVI Intelligence", "legalName": "AIVI Intelligence Private Limited", "url": "https://aiviintelligence.com/", "logo": "https://aiviintelligence.com/assets/identity.webp", "email": "support@aiviintelligence.com", "telephone": "+917011330427"}, {"@type": "WebSite", "@id": "https://aiviintelligence.com/#site", "name": "AIVI Intelligence", "url": "https://aiviintelligence.com/", "publisher": {"@id": "https://aiviintelligence.com/#org"}}, {"@type": "ContactPage", "@id": "https://aiviintelligence.com/contact/#page", "url": "https://aiviintelligence.com/contact/", "name": "Contact AIVI Intelligence | Demos, Pilots & Support", "description": "Request a Campus OS pilot or Hack My Website demo. Find support contacts, business hours and office locations in Gorakhpur and New Delhi.", "inLanguage": "en-IN", "isPartOf": {"@id": "https://aiviintelligence.com/#site"}}]}</script><!-- end search --></head>
 <body id="top">
   <svg aria-hidden="true" class="symbols" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
@@ -38,8 +41,10 @@
         <a href="/">Home</a>
         <div class="dropdown"><button id="product" aria-controls="links" aria-expanded="false">Product <svg class="icon"><use href="#chev"/></svg></button>
         <div id="links" hidden><a href="/products/hack-my-website/"><i class="mark blue"></i>Hack My Website</a><a href="/products/aivi-campus/"><i class="mark orange"></i>AIVI Campus OS</a></div></div>
-        <a href="/careers/">Career</a>
+        <a href="/careers/">Careers</a>
         <a href="/about/">About Us</a>
+        <details class="resources"><summary>Resources <svg class="icon"><use href="#chev"/></svg></summary>
+        <div><a href="/faq/">FAQs</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/cookie-policy/">Cookie Policy</a></div></details>
       </nav>
       <div class="right">
         <a class="button contact" href="/contact/">Contact Us</a>
@@ -51,23 +56,24 @@
     <section class="wrap reach">
       <div class="reach-copy">
         <div class="kicker">Contact AIVI</div><h1>Talk to our team.</h1>
-        <p class="lead">Request a Campus OS pilot or a Hack My Website demo. Tell us about your next placement drive or website launch.</p>
+        <p class="lead">Request a 30-minute walkthrough of Campus OS or Hack My Website. We aim to reply within four hours during business hours.</p>
         <img class="reception" src="/assets/reception.webp" width="1774" height="887" alt="Illustration of the AIVI reception desk">
         <div class="channels">
           <a href="mailto:support@aiviintelligence.com"><svg viewBox="0 0 24 24" class="icon"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>support@aiviintelligence.com</a>
           <div><a href="tel:+917011330427"><svg viewBox="0 0 24 24" class="icon"><path d="M3 5Q3 3 5 3h3l2 5-2 2q2 4 6 6l2-2 5 2v3q0 2-2 2C11 21 3 13 3 5Z"/></svg>+91 70113 30427</a><a href="https://wa.me/917011330427">WhatsApp</a></div>
         </div>
       </div>
-      <form id="enquiry" action="mailto:support@aiviintelligence.com" method="post" enctype="text/plain">
-        <h2>How can we help?</h2>
-        <label>I'm interested in<select name="category" required><option value="">Select a topic</option><option>AIVI Campus OS</option><option>Hack My Website</option><option>Partnerships</option><option>Careers</option><option>Internships</option><option>Product support</option><option>General enquiry</option></select></label>
-        <div class="field-pair"><label>Name<input name="Name" placeholder="Full name" required autocomplete="name" maxlength="90"></label><label>Phone <input type="tel" name="Phone" autocomplete="tel" placeholder="Optional" maxlength="30"></label></div>
-        <label>Work email<input type="email" name="Email" placeholder="you@organisation.com" autocomplete="email" required maxlength="150"></label>
-        <label>Message<textarea rows="4" name="Message" required maxlength="650" placeholder="What would you like to discuss?"></textarea></label>
-        <button class="button">Open email draft</button>
-        <p class="fine">Review and send the draft in your email app. <a href="/privacy/">Privacy policy</a></p>
-        <p class="fine" id="fallback" hidden>No email app? <button type="button">Copy enquiry</button> and send it to support@aiviintelligence.com.</p>
-      </form>
+      <form id="enquiry" method="post" data-delivery="enquiry">
+    <h2>Send us a message</h2>
+    <div class="form-fields">
+    <div class="field-pair"><label>Your name<input name="Name" required autocomplete="name" placeholder="Full name" maxlength="90"></label>
+    <label>Work email<input type="email" name="Email" autocomplete="email" placeholder="you@company.com" required maxlength="150"></label></div>
+    <div class="field-pair"><label>Phone number<input name="Phone" type="tel" required autocomplete="tel" placeholder="+91 98765 43210" pattern="[+0-9 \(\)\-]{7,24}" title="Enter a phone number with country code"></label>
+    <label>Project category<select name="category" required><option value="">Select a topic</option><option>AIVI Campus OS</option><option>Hack My Website</option><option>Partnerships</option><option>Careers</option><option>Internships</option><option>Product support</option><option>General enquiry</option></select></label></div>
+    <label>Message or project details<textarea rows="4" name="Message" required maxlength="1500" placeholder="Tell us what you’re planning and when you’d like to start."></textarea></label>
+    <button type="submit" disabled class="button">Review enquiry</button>
+    <p class="fine">Preview only. Your details stay in this tab. <a href="/privacy/">Privacy policy</a></p>
+    </div></form>
     </section>
     <section class="wrap locations"><div><h2>Business hours</h2><p>Monday to Saturday<br>9:30 am – 7:30 pm IST</p></div><div><h2>Registered office</h2><p>Gorakhpur, Uttar Pradesh<br>273010, India</p></div><div><h2>Operations</h2><p>New Delhi, India</p></div></section></main><footer>
     <div class="directory">

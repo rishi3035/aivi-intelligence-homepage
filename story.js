@@ -6,7 +6,7 @@ const shell=$('.story-shell'),pin=$('.story-pin'),canvas=$('.action'),pan=$('.pa
 const chapters=all('.chapter'),tabs=all('.room-key'),pause=$('.pause')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const short=matchMedia('(max-height:585px),(max-width:340px) and (max-height:670px)')
-const voices=$('.voices-now'),screen=$('.zoom-screen img'),dialog=$('dialog')
+const voices=$('.voices-now')
 const {min,max,round,floor}=Math,limit=(v,end=1)=>max(0,min(end,v))
 const ease=v=>v*v*(3-2*v)
 let step=-1,room=-1,solved=false,paused=reduced.matches,clock=0,entered=0
@@ -112,6 +112,11 @@ function init(){
  shell.classList.remove('loading')
  shell.classList.add('ready')
  house.style.visibility='hidden'
+ // A deep link may have been resolved before the pinned tour acquired its height.
+ if(['#preview','#faqs','#product-answers','#workflow'].includes(location.hash)){
+   const target=document.querySelector(location.hash)
+   if(target)target.scrollIntoView({behavior:'instant',block:'start'})
+ }
  if(short.matches)select(0);else scroll()
  motion()
  new ResizeObserver(fit).observe(pan)
@@ -126,22 +131,24 @@ function init(){
  all('[data-go]').forEach(el=>el.onclick=()=>jump(+el.dataset.go))
  all('[data-move]').forEach(el=>el.onclick=()=>jump(step+Number(el.dataset.move)))
  window.addEventListener('keydown',e=>{
-   if(!onstage||dialog.open||e.altKey||e.ctrlKey||e.metaKey||e.target.closest('header,footer,.preview'))return
+   if(!onstage||e.altKey||e.ctrlKey||e.metaKey||e.target.closest('header,footer,form,.selector,#faqs'))return
    if(!['ArrowLeft','ArrowRight'].includes(e.key)||pin.getBoundingClientRect().bottom<innerHeight*.6)return
    e.preventDefault();jump(step+(e.key==='ArrowRight'?1:-1))
  })
 }
-all('[data-screen]').forEach(tab=>tab.onclick=()=>{
- all('[data-screen]').forEach(x=>x.setAttribute('aria-pressed',x===tab))
- screen.src='/assets/'+tab.dataset.screen+'.jpg'
- screen.alt=tab.textContent
+const prompts=['Why did you choose aluminium for the frame? How did you test it?','आपने फ्रेम के लिए एल्युमिनियम क्यों चुना? आपने इसे कैसे परखा?','Frame ke liye aluminium kyun chuna? Aapne usse kaise test kiya?']
+all('.selector').forEach(group=>{
+ const buttons=Array.from(group.children)
+ const panels=group.parentElement.querySelectorAll('.stage-list article')
+ const quote=group.parentElement.querySelector('blockquote')
+ function choose(i){
+   buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
+   panels.forEach((panel,j)=>panel.hidden=i!==j)
+   if(quote){quote.lang=['en','hi','hi-Latn'][i];quote.textContent=prompts[i]}
+ }
+ buttons.forEach((b,i)=>b.onclick=()=>choose(i))
+ choose(0)
 })
-$('.zoom-screen').onclick=()=>{
- const large=dialog.querySelector('img')
- large.src=screen.src;large.alt=screen.alt
- dialog.showModal()
-}
-dialog.onclick=e=>{if(e.target.tagName!=='IMG')dialog.close()}
 Promise.all([rooms.decode(),house.decode()]).then(init).catch(()=>{
  shell.classList.remove('loading','ready')
  house.style.visibility='visible'

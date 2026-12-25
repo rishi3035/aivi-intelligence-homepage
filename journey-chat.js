@@ -86,7 +86,7 @@ function answer(raw){
  if(has(/naac|nirf|accredit/))return ['Campus OS helps placement teams organise placement records and export evidence for NAAC and NIRF reporting.','Campus OS',college]
  if(has(/resume|\bcv\b/))return ['Campus OS compares a resume with a role and gives students feedback on areas to improve before applying.','See Campus OS',college]
  if(has(/mock|interview|practi[cs]/))return ['Students can practise interview answers in Hindi or English and use feedback to improve their next attempt.','See Campus OS',college]
- if(has(/score|report|pdf/)&&topic!=='campus')return ['Hack My Website gives teams a Launch Trust Score from 0 to 100. A PDF report shows what changed and what still needs attention.','Explore reports',web]
+ if(has(/score|report|pdf/)&&topic!=='campus')return ['Hack My Website shows an AI Launch Score from 0 to 100 when enough evidence is available. A PDF report shows what changed and what still needs attention.','Explore reports',web]
  if((security&&campus)||has(/both products|what.*(offer|build|make|products)|which products|what (is|does) aivi( intelligence)?( do)?$|about aivi|your products|who are you/)){topic='';return ['AIVI builds Hack My Website for website security reviews and Campus OS for mock interviews, resume feedback and college placements.','Explore our products',web]}
  if(security||topic==='web'&&has(/who|how does it|what is it|features/))return ['Agencies and software teams use Hack My Website to review their own or authorised client projects before launch and during maintenance. They can share a report with clients.','Explore Hack My Website',web]
  if(campus||topic==='campus'&&has(/who|how does it|what is it|features/))return ['Campus OS helps students practise interviews and improve their resumes. Placement teams can plan drives and compare readiness across departments.','Explore Campus OS',college]
@@ -111,7 +111,7 @@ const profiles=[
     'Who is Hack My Website for?', 'Can I try Campus OS?', 'Where is AIVI based?', 'What does AIVI build?', 'How can I book a demo?', 'Talk to a person'
   ]],
   ['Hack My Website','Reviews and reports','web',1,[
-    'Who is it for?', 'What is a Launch Trust Score?', 'How much does it cost?', 'Can I share a PDF report?', 'How do I get started?'
+    'Who is it for?', 'What is an AI Launch Score?', 'How much does it cost?', 'Can I share a PDF report?', 'How do I get started?'
   ]],
   ['AIVI Campus OS','Interviews and placements','campus',2,[
     'How do mock interviews work?', 'Can I practise in Hindi?', 'Request a pilot', 'What about resume feedback?', 'How does it help with NAAC?'

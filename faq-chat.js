@@ -1,10 +1,27 @@
 (()=>{
 'use strict'
 const $=s=>document.querySelector(s), reduced=matchMedia('(prefers-reduced-motion: reduce)')
-const contact='../contact/',team='/team/'
+const library=$('#product-answers')
+const brand=library?.dataset.topic
+const sections=library?[...library.children]:[]
+const assistant=brand?brand+' Assistant':'AIVI Assistant'
+const contact=$('#chat-info a').getAttribute('href'),team='/team/'
+const normalise=s=>s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'')
+const catalogue=sections.flatMap(group=>[...group.querySelectorAll('details')].map(el=>({
+ question:el.querySelector('summary').textContent, answer:el.querySelector('p').textContent, keys:el.dataset.match.split('|')
+})))
+function replyForProduct(raw){
+ const text=normalise(raw)
+ const exact=catalogue.find(row=>normalise(row.question)===text)
+ const query=text.replace(/^(?:what is |what does )?(?:aivi )?(?:campus ?os|hack my website) /,'')
+ const entry=exact||catalogue.find(row=>row.keys.some(key=>new RegExp('\\b'+key,'i').test(query)))
+ if(entry)return [entry.answer,...(/pilot|walkthrough|demo|pricing|contact/i.test(raw)?['Contact the team',contact]:[])]
+ return ['I can answer questions about '+brand+'. Choose a suggested question or contact our team for more detail.','Contact the team',contact]
+}
 const support='mailto:support@aiviintelligence.com', web='../products/hack-my-website/',college='../products/aivi-campus/'
 let topic=""
 function answer(raw){
+ if(library)return replyForProduct(raw)
  const s=raw.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9\u0900-\u097f]+/g,' ').trim()
  const has=r=>r.test(s)
  const campus=has(/campus|college|student|university|school|placement|interview|resume|cohort|educat|higher ed|naac|nirf|tpo|hindi|english/)
@@ -28,7 +45,7 @@ function answer(raw){
  if(has(/naac|nirf|accredit/))return ['Campus OS helps placement teams organise placement records and export evidence for NAAC and NIRF reporting.','Campus OS',college]
  if(has(/resume|\bcv\b/))return ['Campus OS compares a resume with a role and gives students feedback on areas to improve before applying.','See Campus OS',college]
  if(has(/mock|interview|practi[cs]/))return ['Students can practise interview answers in Hindi or English and use feedback to improve their next attempt.','See Campus OS',college]
- if(has(/score|report|pdf/)&&topic!=='campus')return ['Hack My Website gives teams a Launch Trust Score from 0 to 100. A PDF report shows what changed and what still needs attention.','Explore reports',web]
+ if(has(/score|report|pdf/)&&topic!=='campus')return ['Hack My Website shows an AI Launch Score from 0 to 100 when enough evidence is available. A PDF report shows what changed and what still needs attention.','Explore reports',web]
  if((security&&campus)||has(/both products|what.*(offer|build|make|products)|which products|what (is|does) aivi( intelligence)?( do)?$|about aivi|your products|who are you/)){topic='';return ['AIVI builds Hack My Website for website security reviews and Campus OS for mock interviews, resume feedback and college placements.','Explore our products',web]}
  if(security||topic==='web'&&has(/who|how does it|what is it|features/))return ['Agencies and software teams use Hack My Website to review their own or authorised client projects before launch and during maintenance. They can share a report with clients.','Explore Hack My Website',web]
  if(campus||topic==='campus'&&has(/who|how does it|what is it|features/))return ['Campus OS helps students practise interviews and improve their resumes. Placement teams can plan drives and compare readiness across departments.','Explore Campus OS',college]
@@ -48,12 +65,15 @@ const icons=[
   svg('M9 13l6-6M8 9l4-4a5 5 0 0 1 7 7l-3 3M16 15l-4 4a5 5 0 0 1-7-7l3-3'),
   svg('M4 10h16v11H4zM7 10V7a5 5 0 0 1 10 0v3M12 14v3')
 ]
-const profiles=[
+const profiles=library?sections.map((g,i)=>[
+ g.dataset.title,g.dataset.subtitle,brand,i?[0,4,6,5][i]:brand==='Campus OS'?2:1,
+ [...g.querySelectorAll('summary')].map(el=>el.textContent)
+]):[
   ['AIVI Assistant','Explore AIVI products','',0,[
     'Who is Hack My Website for?', 'Can I try Campus OS?', 'Where is AIVI based?', 'What does AIVI build?', 'How can I book a demo?', 'Talk to a person'
   ]],
   ['Hack My Website','Reviews and reports','web',1,[
-    'Who is it for?', 'What is a Launch Trust Score?', 'How much does it cost?', 'Can I share a PDF report?', 'How do I get started?'
+    'Who is it for?', 'What is an AI Launch Score?', 'How much does it cost?', 'Can I share a PDF report?', 'How do I get started?'
   ]],
   ['AIVI Campus OS','Interviews and placements','campus',2,[
     'How do mock interviews work?', 'Can I practise in Hindi?', 'Request a pilot', 'What about resume feedback?', 'How does it help with NAAC?'
@@ -82,6 +102,13 @@ const threads=profiles.map(([name,subtitle,focus,icon,list])=>({
  name,subtitle,focus,icon,list,draft:'',unread:false,used:new Set(),data:[],pending:0,queue:Promise.resolve(),started:new Date()
 }))
 const seed=(text,user=false)=>({text,user})
+if(library){
+ threads.forEach((t,i)=>{
+   const first=catalogue.find(row=>row.question===t.list[0])
+   t.data=[seed(i?'Ask me about '+t.subtitle.toLowerCase()+'.':'Hi! I’m the '+assistant+'. How can I help?'),seed(first.question,true),seed(first.answer)]
+   t.used.add(first.question)
+ })
+}else{
 threads[0].data=[seed('Hi! I’m the AIVI assistant. How can I help?'),seed('What does AIVI build?',true),seed('We build two AI products. Hack My Website helps teams review website security, and Campus OS helps students prepare for placements.')]
 for(const [i,greeting] of [
  [1,'Ask me about website reviews, client reports or pricing.'],
@@ -91,6 +118,7 @@ for(const [i,greeting] of [
  [5,'Want to work with AIVI? I can help you reach the right team.'],
  [6,'Ask me how AIVI handles information or where to find our privacy policy.']
 ])threads[i].data=[seed(greeting)]
+}
 let current=threads[0],composing=false,menu='',newCount=0
 function button(text,fn){
  const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=fn;return b
@@ -116,7 +144,7 @@ function renderList(){
    rows.append(item)
  }
  if(!rows.children.length){
-   const p=document.createElement('p');p.className='emptyList';p.textContent='No matching topics. Try “pricing” or “college”.';rows.append(p)
+   const p=document.createElement('p');p.className='emptyList';p.textContent='No matching topics. Try a shorter search.';rows.append(p)
  }
 }
 function toggleList(show){
@@ -158,7 +186,7 @@ function resize(){
 function bubble(m){
  const el=document.createElement('div')
  el.className='bubble '+(m.user?'user':'reply')
- const sr=document.createElement('span');sr.className='sr';sr.textContent=m.user?'You: ':'AIVI: '
+ const sr=document.createElement('span');sr.className='sr';sr.textContent=m.user?'You: ':assistant+': '
  el.append(sr,document.createTextNode(m.text))
  if(m.label){const a=document.createElement('a');a.textContent=m.label+' ↗';a.href=m.url;el.append(a)}
  log.append(el)
@@ -173,7 +201,7 @@ function receipt(){
 function typing(){
  if(log.querySelector('.typing'))return
  const dots=document.createElement('div');dots.className='typing'
- dots.setAttribute('aria-label','AIVI is typing')
+ dots.setAttribute('aria-label',assistant+' is typing')
  dots.innerHTML='<i></i><i></i><i></i>';log.append(dots);atEnd()
 }
 function select(t){
@@ -197,7 +225,7 @@ function ask(raw,origin){
  topic=t.focus
  let result
  if(/^(thanks?|thank you|👍|🙏|❤️|👏|🎉)/i.test(text))result=['You’re welcome! Let me know if you have another question.']
- else if(/^(👋|🙂|😀|hi\b|hello\b|hey\b)/i.test(text)&&text.length<=10)result=['Hi! Ask about AIVI, our products or how to get started.']
+ else if(/^(👋|🙂|😀|hi\b|hello\b|hey\b)/i.test(text)&&text.length<=10)result=['Hi! Ask me about '+(brand||'AIVI')+' or how to get started.']
  else result=answer(text)
  const [reply,label,url]=result
  t.focus=topic;t.sent=true;t.used.add(text)
@@ -264,7 +292,7 @@ smile.onclick=()=>toggleMenu('emoji')
 identity.onclick=()=>toggleMenu('details')
 $('#compose-new').onclick=()=>{
  search.value=''
- const t={...threads.find(t=>t.name==='AIVI Assistant'),name:'New chat '+(++newCount),data:[seed('Hi! What would you like to ask AIVI?')],sent:false,subtitle:'Ask a question',draft:'',used:new Set(),focus:'',unread:false,pending:0,typing:false,queue:Promise.resolve(),started:new Date()}
+ const t={...threads.find(t=>t.name===assistant),name:'New chat '+(++newCount),data:[seed('Hi! What would you like to ask '+(brand||'AIVI')+'?')],sent:false,subtitle:'Ask a question',draft:'',used:new Set(),focus:'',unread:false,pending:0,typing:false,queue:Promise.resolve(),started:new Date()}
  threads.unshift(t);select(t);rows.scrollTop=0;field.focus({preventScroll:true})
 }
 function expandChat(on){
@@ -274,7 +302,7 @@ function expandChat(on){
  const title=on?'Collapse chat':'Expand chat'
  expand.title=title;expand.setAttribute('aria-label',title);expand.setAttribute('aria-pressed',String(on))
  expand.querySelector('path').setAttribute('d',on?'M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3':'M3 9V4a1 1 0 0 1 1-1h5m6 0h5a1 1 0 0 1 1 1v5m0 6v5a1 1 0 0 1-1 1h-5m-6 0H4a1 1 0 0 1-1-1v-5')
- document.querySelectorAll('body>.mast,main>section:not(#faqs),footer,#faqs>.chatFoot').forEach(el=>el.inert=on)
+ document.querySelectorAll('body>.mast,main>section:not(#faqs),main>.journey,footer,#faqs>.chatFoot').forEach(el=>el.inert=on)
  requestAnimationFrame(atEnd)
 }
 expand.onclick=()=>expandChat(!pad.classList.contains('expanded'))

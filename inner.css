@@ -116,3 +116,8 @@
 }
 @media(max-height:620px){.inner .stageTitle h1{font-size:1.9rem}.inner .stageTitle .kicker{display:none}}
 .inner .model{clip-path:inset(0 0 2.5% 0)}
+.values{display:grid;grid-template-columns:1fr 1fr;gap:8%}
+.values h2{font-size:clamp(1.95rem,3vw,2.8rem);text-wrap:balance}
+.legal aside{align-self:start}
+#quick-answers article a{display:inline-block;margin-bottom:8px}
+@media(max-width:890px){.values{grid-template-columns:minmax(0,1fr);gap:36px}}
